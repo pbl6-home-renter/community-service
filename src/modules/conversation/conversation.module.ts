@@ -1,3 +1,10 @@
+import { ChatUserLockStateTypeormEntity } from './infrastructure/persistence/chat-user-lock-state.typeorm-entity';
+import { TypeOrmChatUserLockStateStore } from './infrastructure/persistence/chat-user-lock-state.store';
+import { IdentityChatUserLockLookupService } from './infrastructure/services/identity-chat-user-lock-lookup.service';
+import { ChatUserLockApplyCommandHandler } from './application/commands/chat-user-lock-apply/chat-user-lock-apply.command.handler';
+import { ChatUserLockBackfillCommandHandler } from './application/commands/chat-user-lock-backfill/chat-user-lock-backfill.command.handler';
+import { UserLockLookupQueryHandler } from './application/queries/user-lock-lookup/user-lock-lookup.query.handler';
+import { ChatUserLockSubscriber } from './presentation/messaging/chat-user-lock.subscriber';
 import { Module } from '@nestjs/common';
 import { InboxModule } from 'modules/inbox/inbox.module';
 import { ContractMemberAddedSubscriber } from './presentation/messaging/contract-member-added.subscriber';
@@ -53,6 +60,8 @@ import { BotReminderSendCommandHandler } from './application/commands/bot-remind
 import { TenancyBotReminderResourceService } from './infrastructure/services/tenancy-bot-reminder-resource.service';
 
 const commandHandlers = [
+  ChatUserLockApplyCommandHandler,
+  ChatUserLockBackfillCommandHandler,
   ContractContextApplyCommandHandler,
   ConversationCreateCommandHandler,
   ConversationMembersAddCommandHandler,
@@ -64,6 +73,7 @@ const commandHandlers = [
   ConversationMetadataUpdateCommandHandler,
 ];
 const queryHandlers = [
+  UserLockLookupQueryHandler,
   ConversationListQueryHandler,
   ConversationGetDetailQueryHandler,
   UserAvatarLookupQueryHandler,
@@ -82,6 +92,7 @@ const queryHandlers = [
     MessageModule,
     PushDeviceModule,
     TypeOrmModule.forFeature([
+      ChatUserLockStateTypeormEntity,
       ConversationTypeormEntity,
       ContractContextEventTypeormEntity,
       ConversationMemberTypeormEntity,
@@ -95,6 +106,17 @@ const queryHandlers = [
     MessageController,
   ],
   providers: [
+    ChatUserLockSubscriber,
+    TypeOrmChatUserLockStateStore,
+    IdentityChatUserLockLookupService,
+    {
+      provide: CONVERSATION_DI_TOKEN.USER_LOCK_STATE,
+      useExisting: TypeOrmChatUserLockStateStore,
+    },
+    {
+      provide: CONVERSATION_DI_TOKEN.USER_LOCK_LOOKUP,
+      useExisting: IdentityChatUserLockLookupService,
+    },
     ContractContextSubscriber,
     ContractLifecycleSubscriber,
     BuildingContextSubscriber,

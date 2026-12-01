@@ -100,6 +100,7 @@ function createHandler(input: {
     assertAttachable: jest.fn(async () => undefined),
   };
   const realtime: ChatRealtimePort = {
+    memberLockUpdated: jest.fn(),
     messageCreated: jest.fn(() => order.push('created')),
     messageReceived: jest.fn(() => order.push('received')),
     readUpdated: jest.fn(),

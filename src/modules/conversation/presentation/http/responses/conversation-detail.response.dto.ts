@@ -57,6 +57,7 @@ export class ConversationDetailResponseDto {
     >,
     viewerUserId: Uuid,
     avatars?: UserAvatarUrls,
+    lockedUserIds?: ReadonlySet<string>,
   ): ConversationDetailResponseDto {
     const otherMember =
       result.conversation.kind === ConversationKind.DIRECT
@@ -82,7 +83,7 @@ export class ConversationDetailResponseDto {
       : avatarUrlOf(avatars, otherMember?.userId ?? null);
     response.unreadCount = result.unreadCount;
     response.members = result.members.map((member) =>
-      ConversationMemberResponseDto.fromDomain(member, avatars),
+      ConversationMemberResponseDto.fromDomain(member, avatars, lockedUserIds),
     );
     return response;
   }

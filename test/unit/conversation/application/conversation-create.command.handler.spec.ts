@@ -60,6 +60,7 @@ describe('ConversationCreateCommandHandler', () => {
       findAvatarUrls: jest.fn(async () => new Map()),
     };
     const realtime: ChatRealtimePort = {
+      memberLockUpdated: jest.fn(),
       membershipActivated: jest.fn((userId) =>
         order.push(`activated:${userId}`),
       ),
@@ -126,6 +127,7 @@ describe('ConversationCreateCommandHandler', () => {
       unitOfWork,
       userLookup,
       {
+        memberLockUpdated: jest.fn(),
         membershipActivated: jest.fn(),
         messageCreated: jest.fn(),
         messageReceived: jest.fn(),

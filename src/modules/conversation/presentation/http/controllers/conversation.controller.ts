@@ -1,3 +1,4 @@
+import { UserLockLookupQuery } from '../../../application/queries/user-lock-lookup/user-lock-lookup.query';
 import { UserAvatarLookupQuery } from '../../../application/queries/user-avatar-lookup/user-avatar-lookup.query';
 import { UserAvatarUrls } from '../../../application/queries/user-avatar-lookup/user-avatar-lookup.query.handler';
 import {
@@ -211,6 +212,7 @@ export class ConversationController {
       result,
       user.id,
       await this.lookupMemberAvatars(result.members),
+      await this.lookupMemberLocks(result.members),
     );
   }
 
@@ -369,8 +371,9 @@ export class ConversationController {
       ConversationDetailQueryResult
     >(new ConversationGetDetailQuery(conversationId, user.id));
     const avatars = await this.lookupMemberAvatars(result.members);
+    const lockedUserIds = await this.lookupMemberLocks(result.members);
     return result.members.map((member) =>
-      ConversationMemberResponseDto.fromDomain(member, avatars),
+      ConversationMemberResponseDto.fromDomain(member, avatars, lockedUserIds),
     );
   }
 
@@ -429,8 +432,9 @@ export class ConversationController {
       ),
     );
     const avatars = await this.lookupMemberAvatars(members);
+    const lockedUserIds = await this.lookupMemberLocks(members);
     return members.map((member) =>
-      ConversationMemberResponseDto.fromDomain(member, avatars),
+      ConversationMemberResponseDto.fromDomain(member, avatars, lockedUserIds),
     );
   }
 
@@ -474,9 +478,17 @@ export class ConversationController {
       result,
       user.id,
       await this.lookupMemberAvatars(result.members),
+      await this.lookupMemberLocks(result.members),
     );
   }
 
+  private lookupMemberLocks(
+    members: ConversationMemberEntity[],
+  ): Promise<ReadonlySet<string>> {
+    return this.queryBus.execute<UserLockLookupQuery, ReadonlySet<string>>(
+      new UserLockLookupQuery(members.map((member) => member.userId)),
+    );
+  }
   private lookupAvatars(userIds: (Uuid | null)[]): Promise<UserAvatarUrls> {
     return this.queryBus.execute<UserAvatarLookupQuery, UserAvatarUrls>(
       new UserAvatarLookupQuery(userIds),

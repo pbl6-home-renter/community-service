@@ -63,7 +63,10 @@ describe('ChatGateway typing', () => {
       active: true,
     });
 
-    const ack = await gateway.typing(client, { conversationId, isTyping: true });
+    const ack = await gateway.typing(client, {
+      conversationId,
+      isTyping: true,
+    });
 
     expect(ack).toEqual({ ok: false, code: 'FORBIDDEN' });
     expect(roomEmit).not.toHaveBeenCalled();
@@ -75,7 +78,10 @@ describe('ChatGateway typing', () => {
       active: false,
     });
 
-    const ack = await gateway.typing(client, { conversationId, isTyping: true });
+    const ack = await gateway.typing(client, {
+      conversationId,
+      isTyping: true,
+    });
 
     expect(ack).toEqual({ ok: false, code: 'FORBIDDEN' });
     expect(client.leave).toHaveBeenCalledWith(room);
@@ -83,7 +89,10 @@ describe('ChatGateway typing', () => {
   });
 
   it.each([
-    [{ conversationId: 'not-a-uuid', isTyping: true }, 'INVALID_CONVERSATION_ID'],
+    [
+      { conversationId: 'not-a-uuid', isTyping: true },
+      'INVALID_CONVERSATION_ID',
+    ],
     [{ conversationId: generateUuid(), isTyping: 'yes' }, 'INVALID_PAYLOAD'],
   ])('validates the payload %p', async (request, code) => {
     const { gateway, client, roomEmit } = setup({ joined: true, active: true });
@@ -101,7 +110,10 @@ describe('ChatGateway typing', () => {
     });
     client.data.userId = undefined;
 
-    const ack = await gateway.typing(client, { conversationId, isTyping: false });
+    const ack = await gateway.typing(client, {
+      conversationId,
+      isTyping: false,
+    });
 
     expect(ack).toEqual({ ok: false, code: 'UNAUTHORIZED' });
   });
@@ -122,5 +134,22 @@ describe('ChatGateway read receipts', () => {
       'conversation:member-read',
       { conversationId, userId: reader, lastReadSequence: '42' },
     );
+  });
+});
+
+describe('ChatGateway member lock labels', () => {
+  it('emits only an invalidation signal to the joined conversation, without revoking rooms', () => {
+    const { gateway, socket, conversationId, userId, room } = setup({
+      joined: true,
+      active: true,
+    });
+    gateway.memberLockUpdated(conversationId, userId);
+    expect(socket.emit).toHaveBeenCalledWith(
+      room,
+      'conversation:member-lock-updated',
+      { conversationId, userId },
+    );
+    expect(socket.emit).toHaveBeenCalledTimes(1);
+    expect(socket.leaveRoom).not.toHaveBeenCalled();
   });
 });
