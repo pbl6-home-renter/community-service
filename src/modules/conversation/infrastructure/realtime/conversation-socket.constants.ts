@@ -12,6 +12,7 @@ export const CONVERSATION_SOCKET_SERVER_EVENTS = {
   TYPING: 'conversation:typing',
   ACCESS_REVOKED: 'conversation:access-revoked',
   AVAILABLE: 'conversation:available',
+  MEMBER_LOCK_UPDATED: 'conversation:member-lock-updated',
 } as const;
 
 /** `code` returned in the acknowledgement of a client event. */

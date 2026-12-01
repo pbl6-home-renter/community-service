@@ -23,6 +23,8 @@ export interface ChatMessageReceivedEvent {
 
 /** Best-effort transport notification. REST remains the source of truth. */
 export interface ChatRealtimePort {
+  /** Silent invalidation; never a notification or authorization change. */
+  memberLockUpdated(conversationId: Uuid, userId: Uuid): void;
   messageCreated(
     message: MessageEntity,
     senderUserId: Uuid | null,

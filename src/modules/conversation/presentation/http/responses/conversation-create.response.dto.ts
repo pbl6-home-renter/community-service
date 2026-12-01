@@ -24,6 +24,7 @@ export class ConversationCreateResponseDto {
     result: ConversationCreateResult,
     viewerUserId: Uuid,
     avatars?: UserAvatarUrls,
+    lockedUserIds?: ReadonlySet<string>,
   ): ConversationCreateResponseDto {
     const response = new ConversationCreateResponseDto();
     response.code = result.wasCreated
@@ -33,6 +34,7 @@ export class ConversationCreateResponseDto {
       result,
       viewerUserId,
       avatars,
+      lockedUserIds,
     );
     return response;
   }

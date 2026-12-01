@@ -189,6 +189,13 @@ export class ChatGateway implements OnModuleInit, ChatRealtimePort {
     );
   }
 
+  memberLockUpdated(conversationId: Uuid, userId: Uuid): void {
+    this.socket.emit(
+      conversationRoom(conversationId),
+      SERVER_EVENTS.MEMBER_LOCK_UPDATED,
+      { conversationId, userId },
+    );
+  }
   messageReceived(userId: Uuid, event: ChatMessageReceivedEvent): void {
     this.socket.emit(userRoom(userId), SERVER_EVENTS.MESSAGE_RECEIVED, {
       messageId: event.messageId,

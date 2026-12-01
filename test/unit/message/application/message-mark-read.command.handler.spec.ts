@@ -50,6 +50,7 @@ function setup(
     countUnread: jest.fn(async () => 0),
   };
   const realtime: ChatRealtimePort = {
+    memberLockUpdated: jest.fn(),
     messageCreated: jest.fn(),
     messageReceived: jest.fn(),
     readUpdated: jest.fn(() => order.push('read-updated')),

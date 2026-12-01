@@ -30,6 +30,13 @@ export class ConversationMemberResponseDto {
   })
   avatarUrl: string | null;
 
+  @ApiProperty({
+    type: Boolean,
+    description:
+      'Identity lock state; display only, independent of membership.',
+  })
+  isLocked: boolean;
+
   @ApiProperty({ enum: ConversationParticipantType })
   participantType: ConversationParticipantType;
 
@@ -63,8 +70,12 @@ export class ConversationMemberResponseDto {
   static fromDomain(
     member: ConversationMemberEntity,
     avatars?: UserAvatarUrls,
+    lockedUserIds?: ReadonlySet<string>,
   ): ConversationMemberResponseDto {
     const response = new ConversationMemberResponseDto();
+    response.isLocked =
+      member.userId !== null &&
+      (lockedUserIds?.has(member.userId.toLowerCase()) ?? false);
     response.id = member.id;
     response.conversationId = member.conversationId;
     response.userId = member.userId;
