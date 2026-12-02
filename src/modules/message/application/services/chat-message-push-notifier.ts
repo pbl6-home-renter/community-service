@@ -67,7 +67,8 @@ export class ChatMessagePushNotifier {
           .map((member) => member.userId)
           .filter(
             (userId): userId is Uuid =>
-              userId !== null && userId !== senderUserId,
+              userId !== null &&
+              userId.toLowerCase() !== senderUserId.toLowerCase(),
           )
           .map((userId) => ({ userId, message: pushMessage })),
       );

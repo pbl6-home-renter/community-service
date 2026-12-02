@@ -4,7 +4,7 @@ import { Uuid } from 'shared/domain/value-objects/uuid.vo';
 export interface PushMessage {
   title: string;
   body: string;
-  data: Record<string, string>;
+  data: Record<string, unknown>;
 }
 
 export interface PushRecipientMessage {

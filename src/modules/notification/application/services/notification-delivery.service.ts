@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { NotificationCategory } from 'modules/notification-preference/domain/enums/notification-category.enum';
 import { PUSH_DEVICE_DI_TOKEN } from 'modules/push-device/push-device.di-token';
 import { PushDeliveryPort } from 'modules/push-device/application/ports/push-delivery.port';
+import { serializePushData } from 'modules/push-device/application/services/push-data-serializer';
 import { NotificationType } from '../../domain/enums/notification-type.enum';
 import { NotificationEntity } from '../../domain/entities/notification.entity';
 import { NotificationRealtimePort } from '../ports/notification-realtime.port';
@@ -17,7 +18,7 @@ export class NotificationDeliveryService implements NotificationDeliveryPort {
     private readonly realtime: NotificationRealtimePort,
     @Inject(PUSH_DEVICE_DI_TOKEN.DELIVERY)
     private readonly pushDelivery: PushDeliveryPort,
-  ) { }
+  ) {}
 
   async deliver(notifications: NotificationEntity[]): Promise<void> {
     if (notifications.length === 0) return;
@@ -31,14 +32,14 @@ export class NotificationDeliveryService implements NotificationDeliveryPort {
         message: {
           title: notification.title,
           body: notification.body,
-          data: {
-            ...this.toStringData(notification.data),
+          data: serializePushData({
+            ...notification.data,
             notificationId: notification.id,
             type: notification.type,
-            ...(notification.deepLink
-              ? { deepLink: notification.deepLink }
-              : {}),
-          },
+            title: notification.title,
+            body: notification.body,
+            deepLink: notification.deepLink,
+          }),
         },
       })),
     );
@@ -71,17 +72,5 @@ export class NotificationDeliveryService implements NotificationDeliveryPort {
       case NotificationType.SYSTEM:
         return NotificationCategory.SYSTEM;
     }
-  }
-
-  private toStringData(
-    data: Record<string, unknown> | null,
-  ): Record<string, string> {
-    if (!data) return {};
-    return Object.fromEntries(
-      Object.entries(data).map(([key, value]) => [
-        key,
-        typeof value === 'string' ? value : (JSON.stringify(value) ?? 'null'),
-      ]),
-    );
   }
 }

@@ -15,7 +15,17 @@ function createNotification(type = NotificationType.INVOICE) {
     title: 'Invoice ready',
     body: 'Your invoice is available',
     deepLink: '/invoices/123',
-    data: { amount: 1200, labels: ['rent', 'water'] },
+    data: {
+      amount: 1200,
+      labels: ['rent', 'water'],
+      messageKey: 'invoice.issued',
+      title: 'spoof',
+      body: 'spoof',
+      type: 'spoof',
+      notificationId: 'spoof',
+      deepLink: 'spoof',
+      absent: null,
+    },
   });
 }
 
@@ -45,6 +55,9 @@ describe('NotificationDeliveryService', () => {
           title: notification.title,
           body: notification.body,
           data: {
+            title: notification.title,
+            body: notification.body,
+            messageKey: 'invoice.issued',
             amount: '1200',
             labels: '["rent","water"]',
             notificationId: notification.id,
@@ -54,6 +67,37 @@ describe('NotificationDeliveryService', () => {
         },
       },
     ]);
+  });
+
+  it('drops an absent inbox deepLink even if extension data tries to supply it', async () => {
+    const notification = NotificationEntity.create({
+      recipientUserId: generateUuid(),
+      sourceService: 'tenancy',
+      eventId: generateUuid(),
+      type: NotificationType.SYSTEM,
+      title: 'SYSTEM_TITLE',
+      body: 'SYSTEM_BODY',
+      deepLink: null,
+      data: { deepLink: '/spoof', nil: null, messageKey: 'contract.activated' },
+    });
+    const send = jest.fn();
+    const realtime = {
+      notificationCreated: jest.fn(),
+      notificationReadStateUpdated: jest.fn(),
+    };
+    await new NotificationDeliveryService(realtime, { send }).deliver([
+      notification,
+    ]);
+    const data = send.mock.calls[0][1][0].message.data;
+    expect(data).not.toHaveProperty('deepLink');
+    expect(data).not.toHaveProperty('nil');
+    expect(data).toEqual({
+      notificationId: notification.id,
+      type: 'system',
+      title: 'SYSTEM_TITLE',
+      body: 'SYSTEM_BODY',
+      messageKey: 'contract.activated',
+    });
   });
 
   it('does not call external delivery ports for an empty batch', async () => {
