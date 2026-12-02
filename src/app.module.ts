@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ChatContactModule } from './modules/chat-contact/chat-contact.module';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { LoggingExceptionFilter } from 'shared/presentation/http/filters/error-handling-exception.filter';
 import { ResponseTransformInterceptor } from 'shared/presentation/http/interceptors/response-transform.interceptor';
@@ -15,6 +16,7 @@ import { IssueReportModule } from 'modules/issue-report/issue-report.module';
 
 @Module({
   imports: [
+    ChatContactModule,
     SharedModule,
     SecurityModule,
     ConversationModule,

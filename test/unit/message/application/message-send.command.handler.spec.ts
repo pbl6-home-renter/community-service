@@ -138,7 +138,15 @@ function createHandler(input: {
     },
   );
 
-  return { handler, conversations, members, messages, realtime, order };
+  return {
+    handler,
+    conversations,
+    members,
+    messages,
+    realtime,
+    order,
+    pushDelivery,
+  };
 }
 
 function createGroupConversation() {
@@ -203,7 +211,7 @@ describe('MessageSendCommandHandler', () => {
       content: 'Already saved',
       sequence: '16',
     });
-    const { handler, messages, realtime } = createHandler({
+    const { handler, messages, realtime, pushDelivery } = createHandler({
       conversation,
       sender,
       activeMembers: [sender],
@@ -225,6 +233,35 @@ describe('MessageSendCommandHandler', () => {
     expect(result.replyTo).toBeNull();
     expect(messages.save).not.toHaveBeenCalled();
     expect(realtime.messageCreated).not.toHaveBeenCalled();
+    expect(pushDelivery.send).not.toHaveBeenCalled();
+  });
+
+  it('pushes once when the same clientMessageId is submitted twice', async () => {
+    const conversation = createGroupConversation();
+    const sender = createMember(conversation.id, 'Sender');
+    const peer = createMember(conversation.id, 'Peer');
+    const { handler, messages, pushDelivery } = createHandler({
+      conversation,
+      sender,
+      activeMembers: [sender, peer],
+    });
+    const command = new MessageSendCommand(
+      conversation.id,
+      sender.userId!,
+      generateUuid(),
+      MessageType.TEXT,
+      'Hello',
+      null,
+    );
+    const first = await handler.execute(command);
+    jest.mocked(messages.findByIdempotencyKey).mockResolvedValue(first.message);
+    const second = await handler.execute(command);
+    expect(second.message.id).toBe(first.message.id);
+    expect(messages.save).toHaveBeenCalledTimes(1);
+    expect(pushDelivery.send).toHaveBeenCalledTimes(1);
+    expect(pushDelivery.send).toHaveBeenCalledWith(expect.anything(), [
+      expect.objectContaining({ userId: peer.userId }),
+    ]);
   });
 
   it('rejects text content with leading or trailing whitespace before opening a transaction', async () => {

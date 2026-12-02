@@ -5,6 +5,8 @@ import {
   FcmMessageSendResult,
   FcmMessageSenderPort,
 } from '../../application/ports/fcm-message-sender.port';
+import { serializePushData } from '../../application/services/push-data-serializer';
+import { PushDeliveryFailedError } from '../../application/errors/push-delivery-failed.error';
 import { PushMessage } from '../../application/ports/push-delivery.port';
 
 interface GoogleAccessTokenResponse {
@@ -72,8 +74,14 @@ export class FirebaseCloudMessagingSender implements FcmMessageSenderPort {
         body: JSON.stringify({
           message: {
             token,
-            notification: { title: message.title, body: message.body },
-            data: this.withoutReservedKeys(message.data),
+            android: { priority: 'high' },
+            data: this.withoutReservedKeys(
+              serializePushData({
+                ...message.data,
+                title: message.title,
+                body: message.body,
+              }),
+            ),
           },
         }),
         signal: AbortSignal.timeout(FCM_REQUEST_TIMEOUT_MS),
@@ -88,7 +96,7 @@ export class FirebaseCloudMessagingSender implements FcmMessageSenderPort {
     }
     const error = (await response.json().catch(() => ({}))) as FcmErrorResponse;
     if (this.isInvalidToken(error)) return 'invalid-token';
-    throw new Error(`FCM request failed with status ${response.status}`);
+    throw new PushDeliveryFailedError('fcm-send', response.status);
   }
 
   /**
@@ -101,9 +109,10 @@ export class FirebaseCloudMessagingSender implements FcmMessageSenderPort {
       error.error?.details?.some(
         (detail) =>
           detail.errorCode === 'UNREGISTERED' ||
-          detail.fieldViolations?.some(
-            (violation) => violation.field === 'message.token',
-          ),
+          (error.error?.status === 'INVALID_ARGUMENT' &&
+            detail.fieldViolations?.some(
+              (violation) => violation.field === 'message.token',
+            )),
       ) ?? false
     );
   }
@@ -165,9 +174,7 @@ export class FirebaseCloudMessagingSender implements FcmMessageSenderPort {
       signal: AbortSignal.timeout(FCM_REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) {
-      throw new Error(
-        `FCM OAuth token request failed with status ${response.status}`,
-      );
+      throw new PushDeliveryFailedError('oauth', response.status);
     }
     const result = (await response.json()) as GoogleAccessTokenResponse;
     this.accessToken = result.access_token;
