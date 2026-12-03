@@ -1,0 +1,7 @@
+{
+  "scope": "queue-and-ram-only",
+  "specDigest": "bfe80bb6808cfcc1abb1c0e26a0646770a48769d2ebc2531bbce30795c329502",
+  "authorizedBy": "user",
+  "authorizedAt": "2026-12-03T05:05:55.000Z",
+  "reason": "User explicitly confirmed skipping queue/RAM monitoring for this seed run; keep <=50 rows/batch, >=5 seconds between batches, INSERT-only, R1 and R3."
+}

@@ -1,0 +1,52 @@
+{
+  "service": "community",
+  "mode": "plan",
+  "specDigest": "bfe80bb6808cfcc1abb1c0e26a0646770a48769d2ebc2531bbce30795c329502",
+  "apiBase": "http://3.26.114.197/api/v1",
+  "databaseFingerprint": "",
+  "startedAt": "2026-12-03T13:40:56.828Z",
+  "status": "PLAN_VALIDATED",
+  "tables": {},
+  "planValidation": {
+    "valid": true,
+    "counts": {
+      "users": 115,
+      "landlord_profiles": 15,
+      "tenant_user_projections": 100,
+      "buildings": 300,
+      "rooms": 1500,
+      "contracts": 120,
+      "contract_members": 120,
+      "roommate_profiles": 100,
+      "meter_readings": 750,
+      "conversations": 215,
+      "conversation_members": 515,
+      "messages": 21500,
+      "notifications": 5000,
+      "issue_reports": 300
+    },
+    "tableDigests": {
+      "users": "c8fe49062832455a7e835862aba201481ae3a498ca77cfcca005f802f469aa0c",
+      "landlord_profiles": "c67a8bfe90590c55dcc339d968b7751da4f0fa4f60439d84ce2f9de74a62398c",
+      "tenant_user_projections": "9960eaeebee0bb72dff4948aee0292a4a2fa732d2055aa9d8584c7e70f6a8914",
+      "buildings": "034b7364f2c7b07232988e3aefb2b784d4ae0201277955bdb41af6c22c8d5391",
+      "rooms": "34d7061cebe58e57f5f8a442c6d51ab92d50f2c48a7b3254f13ba3ccbb422d1a",
+      "contracts": "fdc13340fa067bb1cde614f961057c27cc2bcd4e7c7c6b05cee212a9c77d84a6",
+      "contract_members": "d49db88220e36d23d70ba0cfc5e4d48d31339d05b2e91db2103d69f97a1d958b",
+      "roommate_profiles": "5e078eaf16c1f22b89d0e9843f1c31a42712ce1f4a02d56fb0f7436408da88c0",
+      "meter_readings": "7705a267e97bee7cbe9adfe933d1df129b2d0bb760d14e82826ad0fc84f8a184",
+      "conversations": "09a800e68f05ea5a0a63301b31f0343b6b56791b8e9e5934a8563b76400bf2a2",
+      "conversation_members": "1b28d5f299318380d90e3ed14af3224cbe57657d6812ac9302bc3bddd56d777d",
+      "messages": "eb64e8259f4b1afb254a1c36bab6464c1f89de8590bd42a0627fb798a0cb470b",
+      "notifications": "db7d469c14b5f0c410850e7428c7f726423b1b20c5fcf83ce876965889d968c5",
+      "issue_reports": "8b3b644cd90a8d4d9376f7d91def4b654b169376d7da92055d3fd6c426c99f9c"
+    },
+    "userReferenceDigest": "8aa225cac598a77ec1964cb6de20d236eeb73693e0746bce850dd677e15f2756",
+    "tenancyReferenceDigest": "e3179f88e8a75eb314c38c7eaaf40b1013f291853e1285b6bec92dac46d98574"
+  },
+  "planDigest": "7b703f6ef48499104b996378c841177c226b2c31762a94ed8ee55be19522acc6",
+  "userReferenceDigest": "8aa225cac598a77ec1964cb6de20d236eeb73693e0746bce850dd677e15f2756",
+  "tenancyReferenceDigest": "e3179f88e8a75eb314c38c7eaaf40b1013f291853e1285b6bec92dac46d98574",
+  "finishedAt": "2026-12-03T13:40:57.420Z",
+  "insertedThisRun": 0
+}

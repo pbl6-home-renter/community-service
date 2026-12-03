@@ -1,0 +1,182 @@
+{
+  "status": "SQL_AUDIT_PASS",
+  "checkedAt": "2026-12-03T12:58:36.941393+00:00",
+  "scope": "Fresh read-only SQL against all three confirmed databases, selecting seed-owned rows by manifest IDs and ownership; not copied from old apply reports.",
+  "databaseWrites": 0,
+  "tables": {
+    "users": {
+      "expected": 115,
+      "actual": 115,
+      "totalIncludingOldData": 156,
+      "matched": 115,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": false,
+      "pass": true
+    },
+    "landlord_profiles": {
+      "expected": 15,
+      "actual": 15,
+      "totalIncludingOldData": 15,
+      "matched": 15,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "tenant_user_projections": {
+      "expected": 100,
+      "actual": 100,
+      "totalIncludingOldData": 106,
+      "matched": 100,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "buildings": {
+      "expected": 300,
+      "actual": 300,
+      "totalIncludingOldData": 324,
+      "matched": 300,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "rooms": {
+      "expected": 1500,
+      "actual": 1500,
+      "totalIncludingOldData": 1526,
+      "matched": 1500,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "contracts": {
+      "expected": 120,
+      "actual": 120,
+      "totalIncludingOldData": 142,
+      "matched": 120,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "contract_members": {
+      "expected": 120,
+      "actual": 120,
+      "totalIncludingOldData": 165,
+      "matched": 120,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "roommate_profiles": {
+      "expected": 100,
+      "actual": 100,
+      "totalIncludingOldData": 106,
+      "matched": 100,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "meter_readings": {
+      "expected": 750,
+      "actual": 750,
+      "totalIncludingOldData": 768,
+      "matched": 750,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "conversations": {
+      "expected": 215,
+      "actual": 215,
+      "totalIncludingOldData": 253,
+      "matched": 215,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "conversation_members": {
+      "expected": 515,
+      "actual": 515,
+      "totalIncludingOldData": 604,
+      "matched": 515,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "messages": {
+      "expected": 21500,
+      "actual": 21500,
+      "totalIncludingOldData": 21637,
+      "matched": 21500,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "notifications": {
+      "expected": 5000,
+      "actual": 5000,
+      "totalIncludingOldData": 5104,
+      "matched": 5000,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "issue_reports": {
+      "expected": 300,
+      "actual": 300,
+      "totalIncludingOldData": 307,
+      "matched": 300,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    }
+  },
+  "totalSeedRows": 30650,
+  "primaryRows": 29900,
+  "auxiliaryRows": 750,
+  "missingRows": 0,
+  "differentRows": 0,
+  "planRelationsValidated": true,
+  "crossServiceReferenceDigestsMatch": true,
+  "passwordStorage": {
+    "accounts": 115,
+    "sharedHash": true,
+    "validBcryptCost10": true,
+    "loginVerified": false,
+    "reason": "Common plaintext password is unavailable; no password reset or login attempted"
+  },
+  "apiAcceptanceVerified": false,
+  "sources": [
+    "Identity-Service/perf-seed/reports/db-audit-latest.json",
+    "Tenancy-Service/perf-seed/reports/db-audit-latest.json",
+    "community-service/perf-seed/reports/db-audit-latest.json"
+  ]
+}

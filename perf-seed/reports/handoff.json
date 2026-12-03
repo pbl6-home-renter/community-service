@@ -1,0 +1,454 @@
+{
+  "service": "community",
+  "branch": "feat/perf-test-seed",
+  "status": "SQL_COMPLETE_ACCEPTANCE_INCOMPLETE",
+  "snapshotAt": "2026-12-03T13:23:50.635Z",
+  "specDigest": "bfe80bb6808cfcc1abb1c0e26a0646770a48769d2ebc2531bbce30795c329502",
+  "planDigest": "7b703f6ef48499104b996378c841177c226b2c31762a94ed8ee55be19522acc6",
+  "source": "apply-latest.json; Community reconcile-latest.json; automatic API check during Community apply",
+  "completeSQL": true,
+  "tables": {
+    "conversations": {
+      "expected": 215,
+      "totalBefore": 253,
+      "seedBefore": 215,
+      "matching": 215,
+      "missing": 0,
+      "inserted": 0,
+      "conflictingIds": [],
+      "finalSeed": 215,
+      "actualDigest": "b2f2e498d04acb4348aeb7f2b3c63118263943886641473ff9aa0617e5c77de0"
+    },
+    "conversation_members": {
+      "expected": 515,
+      "totalBefore": 604,
+      "seedBefore": 515,
+      "matching": 515,
+      "missing": 0,
+      "inserted": 0,
+      "conflictingIds": [],
+      "finalSeed": 515,
+      "actualDigest": "40cb8f063e2144edc3e0b1b22543e9d749643ae273a2f55a79d3926aa7d7c315"
+    },
+    "messages": {
+      "expected": 21500,
+      "totalBefore": 9887,
+      "seedBefore": 9750,
+      "matching": 9750,
+      "missing": 11750,
+      "inserted": 11750,
+      "conflictingIds": [],
+      "finalSeed": 21500,
+      "actualDigest": "734b328f8691491c914b4496b7c606824eb53aa872bbbdd4aa4dcd19d56b0a32"
+    },
+    "notifications": {
+      "expected": 5000,
+      "totalBefore": 104,
+      "seedBefore": 0,
+      "matching": 0,
+      "missing": 5000,
+      "inserted": 5000,
+      "conflictingIds": [],
+      "finalSeed": 5000,
+      "actualDigest": "9680c1d4173bb2ef6d88436a8d96704468c225fc34216e46c2417020bd50203f"
+    },
+    "issue_reports": {
+      "expected": 300,
+      "totalBefore": 7,
+      "seedBefore": 0,
+      "matching": 0,
+      "missing": 300,
+      "inserted": 300,
+      "conflictingIds": [],
+      "finalSeed": 300,
+      "actualDigest": "97eee1e650c78c856f4c203a56781b19af79241ab6d2373acd8320dd17ba60a7"
+    }
+  },
+  "insertedLastApply": 17050,
+  "cumulativeNewSeedRows": 27530,
+  "datasetCounts": {
+    "users": 115,
+    "buildings": 300,
+    "rooms": 1500,
+    "contracts": 120,
+    "roommate_profiles": 100,
+    "conversations": 215,
+    "messages": 21500,
+    "notifications": 5000,
+    "meter_readings": 750,
+    "issue_reports": 300
+  },
+  "contractStatusCounts": {
+    "draft": 10,
+    "active": 100,
+    "expired": 5,
+    "terminated": 5
+  },
+  "primaryDatasetRows": 29900,
+  "auxiliaryRows": 750,
+  "totalSeedRows": 30650,
+  "countMethod": "SQL counts over deterministic manifest IDs and exact comparison of every seeded column with independently validated specification; contract statuses counted by SQL GROUP BY",
+  "actualCrossServiceRelationsVerified": true,
+  "reconcileStatus": "CROSS_SERVICE_SQL_VERIFIED",
+  "consistentManifestCopies": true,
+  "consistentPlanCopies": true,
+  "defaultSeedOptInVerified": true,
+  "build": "PASS",
+  "lint": "PASS",
+  "format": "PASS",
+  "r1ByService": {
+    "identity": {
+      "seedOutbox": 0
+    },
+    "tenancy": {
+      "seedOutbox": 0
+    },
+    "community": {
+      "seedOutbox": 0,
+      "pushDevices": 0,
+      "emailDeliveries": 0
+    }
+  },
+  "r2": {
+    "queueAndRam": "WAIVED_NOT_CHECKED",
+    "authorization": "monitoring-waiver.json",
+    "maximumBatchRows": 50,
+    "minimumPauseSeconds": 5
+  },
+  "apiCheckSource": "community-service/perf-seed/reports/api-check-latest.json (automatic during apply)",
+  "apiAcceptance": {
+    "1": {
+      "expected": "115 login HTTP 200",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "2": {
+      "expected": 300,
+      "status": "FAIL",
+      "results": [
+        {
+          "http": 200,
+          "totalItems": 319,
+          "seedItems": 300
+        }
+      ]
+    },
+    "3": {
+      "expected": 120,
+      "status": "FAIL",
+      "results": [
+        {
+          "http": 200,
+          "totalItems": 125,
+          "seedItems": 120
+        }
+      ]
+    },
+    "4": {
+      "expected": "10 per ward",
+      "status": "FAIL",
+      "results": [
+        {
+          "ward": "Phường Hải Vân",
+          "http": 200,
+          "totalItems": 11,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Liên Chiểu",
+          "http": 200,
+          "totalItems": 11,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Hòa Khánh",
+          "http": 200,
+          "totalItems": 13,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Thanh Khê",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Hải Châu",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Hòa Cường",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Cẩm Lệ",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Sơn Trà",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường An Hải",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Ngũ Hành Sơn",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường An Khê",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Hòa Xuân",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Ba Đình",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Ngọc Hà",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Thục Phán",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Nùng Trí Cao",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Hà Giang 2",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Hà Giang 1",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Điện Biên Phủ",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Mường Lay",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Đoàn Kết",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Tân Phong",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Tô Hiệu",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Chiềng An",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Lào Cai",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Cam Đường",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Đức Xuân",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Bắc Kạn",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Đông Kinh",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Lương Văn Tri",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        }
+      ]
+    },
+    "5": {
+      "expected": "20 per landlord",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "6": {
+      "expected": "1 active per tenant",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "7": {
+      "expected": [
+        9,
+        8,
+        7
+      ],
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "8": {
+      "expected": "99 or 100",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "9": {
+      "expected": "3 per tenant",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "10": {
+      "expected": "100 messages / 15 conversations / 5 tenants",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "11": {
+      "expected": "50 notifications, 20 unread per tenant",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "12": {
+      "expected": "50 per landlord",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "13": {
+      "expected": "20 per landlord: 8/6/4/2",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "14": {
+      "expected": "0 push devices and no email/FCM sends",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Need current Community SQL safety evidence and complete email/FCM log window"
+    },
+    "15": {
+      "expected": "All RabbitMQ queues including ready/unacked and DLQ empty",
+      "status": "WAIVED",
+      "results": [],
+      "reason": "Queue/RAM monitoring explicitly waived by user for this seed run"
+    }
+  },
+  "publicRooms": {
+    "http": 200,
+    "totalItems": 1406,
+    "seedAvailable": 1400,
+    "expectedSeedAvailable": 1400,
+    "status": "PASS"
+  },
+  "publicTotals": {
+    "buildings": 319,
+    "seedBuildings": 300,
+    "oldBuildings": 19,
+    "daNangBuildings": 125,
+    "seedDaNangBuildings": 120,
+    "oldDaNangBuildings": 5,
+    "rooms": 1406,
+    "seedAvailableRooms": 1400,
+    "oldAvailableRooms": 6
+  },
+  "remaining": [
+    "Password reset completed: all 115 accounts verified with bcrypt and 2 representative API logins passed. Full 115-login and authenticated API acceptance suite has not been rerun; old automatic API report is historical.",
+    "Public API totals include retained old data, so strict acceptance rows 2-4 are not all PASS. Use scoped perf filters or an isolated test database only after agreeing acceptance changes; no deletion or count reduction performed.",
+    "Complete email/FCM delivery logs unavailable for acceptance row 14.",
+    "Queue/RAM monitoring waived by user; row 15 is WAIVED, not PASS."
+  ],
+  "passwordHandoff": {
+    "path": "/home/minhkhai/.local/state/rentify-perf-seed/v1/common-password.txt",
+    "status": "AVAILABLE_PASSWORD_RESET_VERIFIED",
+    "resetExecuted": true,
+    "sentToThuPhuong": false,
+    "verifiedAccounts": 115,
+    "passwordResetSource": "Identity-Service/perf-seed/reports/password-reset-latest.json",
+    "passwordLoginSource": "Identity-Service/perf-seed/reports/password-login-check-latest.json",
+    "sampledLoginPass": 2,
+    "full115LoginAcceptanceRun": false
+  },
+  "seedRun": "COMPLETED_SQL_VERIFIED",
+  "apiRun": "INCOMPLETE",
+  "deployed": false,
+  "passwordResetAuthorization": "User explicitly requested one common password for all newly seeded accounts and asked to receive it.",
+  "seedCommand": "npm run seed:run -- -d src/config/perf-seed/perf-seed.data-source.cjs",
+  "verifyCommand": "PERF_SEED_MODE=verify npm run seed:run -- -d src/config/perf-seed/perf-seed.data-source.cjs",
+  "packageJsonUnchanged": true,
+  "sharedUnchanged": true,
+  "originalRunnerVerifiedAt": "2026-12-03T13:59:44.551Z",
+  "gitDelivery": {
+    "branch": "feat/perf-test-seed",
+    "requestedBy": "user",
+    "verification": "Actual commit and upstream ref are recorded by Git, not self-referential report fields"
+  }
+}

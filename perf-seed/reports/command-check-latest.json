@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-12-03T14:00:14.817182+00:00",
+  "service": "community",
+  "packageJsonUnchanged": true,
+  "sharedUnchanged": true,
+  "seedCommand": "npm run seed:run -- -d src/config/perf-seed/perf-seed.data-source.cjs",
+  "verifiedCommand": "PERF_SEED_MODE=verify npm run seed:run -- -d src/config/perf-seed/perf-seed.data-source.cjs",
+  "exitCode": 0,
+  "sqlStatus": "SQL_VERIFIED",
+  "completeSQL": true,
+  "insertedThisRun": 0,
+  "defaultOffCheck": "PASS; all registry seeders plus coordinator run with frozen fake DataSource and no connection",
+  "runtime": "Node 24.18.0 from NVM; no new npm script or dependency",
+  "note": "Actual command validation used READ ONLY verify mode. apply retains existing seed/API acceptance behavior."
+}

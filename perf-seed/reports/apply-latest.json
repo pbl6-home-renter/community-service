@@ -1,0 +1,440 @@
+{
+  "service": "community",
+  "mode": "apply",
+  "specDigest": "bfe80bb6808cfcc1abb1c0e26a0646770a48769d2ebc2531bbce30795c329502",
+  "apiBase": "http://3.26.114.197/api/v1",
+  "databaseFingerprint": "29c9ea21c2365530e3d452768e58ded1bb94958761780ae962d84297afd6ed01",
+  "startedAt": "2026-12-03T11:35:41.863Z",
+  "status": "ACCEPTANCE_INCOMPLETE",
+  "tables": {
+    "conversations": {
+      "expected": 215,
+      "totalBefore": 253,
+      "seedBefore": 215,
+      "matching": 215,
+      "missing": 0,
+      "inserted": 0,
+      "conflictingIds": [],
+      "finalSeed": 215,
+      "actualDigest": "b2f2e498d04acb4348aeb7f2b3c63118263943886641473ff9aa0617e5c77de0"
+    },
+    "conversation_members": {
+      "expected": 515,
+      "totalBefore": 604,
+      "seedBefore": 515,
+      "matching": 515,
+      "missing": 0,
+      "inserted": 0,
+      "conflictingIds": [],
+      "finalSeed": 515,
+      "actualDigest": "40cb8f063e2144edc3e0b1b22543e9d749643ae273a2f55a79d3926aa7d7c315"
+    },
+    "messages": {
+      "expected": 21500,
+      "totalBefore": 9887,
+      "seedBefore": 9750,
+      "matching": 9750,
+      "missing": 11750,
+      "inserted": 11750,
+      "conflictingIds": [],
+      "finalSeed": 21500,
+      "actualDigest": "734b328f8691491c914b4496b7c606824eb53aa872bbbdd4aa4dcd19d56b0a32"
+    },
+    "notifications": {
+      "expected": 5000,
+      "totalBefore": 104,
+      "seedBefore": 0,
+      "matching": 0,
+      "missing": 5000,
+      "inserted": 5000,
+      "conflictingIds": [],
+      "finalSeed": 5000,
+      "actualDigest": "9680c1d4173bb2ef6d88436a8d96704468c225fc34216e46c2417020bd50203f"
+    },
+    "issue_reports": {
+      "expected": 300,
+      "totalBefore": 7,
+      "seedBefore": 0,
+      "matching": 0,
+      "missing": 300,
+      "inserted": 300,
+      "conflictingIds": [],
+      "finalSeed": 300,
+      "actualDigest": "97eee1e650c78c856f4c203a56781b19af79241ab6d2373acd8320dd17ba60a7"
+    }
+  },
+  "planValidation": {
+    "valid": true,
+    "counts": {
+      "users": 115,
+      "landlord_profiles": 15,
+      "tenant_user_projections": 100,
+      "buildings": 300,
+      "rooms": 1500,
+      "contracts": 120,
+      "contract_members": 120,
+      "roommate_profiles": 100,
+      "meter_readings": 750,
+      "conversations": 215,
+      "conversation_members": 515,
+      "messages": 21500,
+      "notifications": 5000,
+      "issue_reports": 300
+    },
+    "tableDigests": {
+      "users": "c8fe49062832455a7e835862aba201481ae3a498ca77cfcca005f802f469aa0c",
+      "landlord_profiles": "c67a8bfe90590c55dcc339d968b7751da4f0fa4f60439d84ce2f9de74a62398c",
+      "tenant_user_projections": "9960eaeebee0bb72dff4948aee0292a4a2fa732d2055aa9d8584c7e70f6a8914",
+      "buildings": "034b7364f2c7b07232988e3aefb2b784d4ae0201277955bdb41af6c22c8d5391",
+      "rooms": "34d7061cebe58e57f5f8a442c6d51ab92d50f2c48a7b3254f13ba3ccbb422d1a",
+      "contracts": "fdc13340fa067bb1cde614f961057c27cc2bcd4e7c7c6b05cee212a9c77d84a6",
+      "contract_members": "d49db88220e36d23d70ba0cfc5e4d48d31339d05b2e91db2103d69f97a1d958b",
+      "roommate_profiles": "5e078eaf16c1f22b89d0e9843f1c31a42712ce1f4a02d56fb0f7436408da88c0",
+      "meter_readings": "7705a267e97bee7cbe9adfe933d1df129b2d0bb760d14e82826ad0fc84f8a184",
+      "conversations": "09a800e68f05ea5a0a63301b31f0343b6b56791b8e9e5934a8563b76400bf2a2",
+      "conversation_members": "1b28d5f299318380d90e3ed14af3224cbe57657d6812ac9302bc3bddd56d777d",
+      "messages": "eb64e8259f4b1afb254a1c36bab6464c1f89de8590bd42a0627fb798a0cb470b",
+      "notifications": "db7d469c14b5f0c410850e7428c7f726423b1b20c5fcf83ce876965889d968c5",
+      "issue_reports": "8b3b644cd90a8d4d9376f7d91def4b654b169376d7da92055d3fd6c426c99f9c"
+    },
+    "userReferenceDigest": "8aa225cac598a77ec1964cb6de20d236eeb73693e0746bce850dd677e15f2756",
+    "tenancyReferenceDigest": "e3179f88e8a75eb314c38c7eaaf40b1013f291853e1285b6bec92dac46d98574"
+  },
+  "planDigest": "7b703f6ef48499104b996378c841177c226b2c31762a94ed8ee55be19522acc6",
+  "userReferenceDigest": "8aa225cac598a77ec1964cb6de20d236eeb73693e0746bce850dd677e15f2756",
+  "tenancyReferenceDigest": "e3179f88e8a75eb314c38c7eaaf40b1013f291853e1285b6bec92dac46d98574",
+  "monitoringWaiver": {
+    "scope": "queue-and-ram-only",
+    "specDigest": "bfe80bb6808cfcc1abb1c0e26a0646770a48769d2ebc2531bbce30795c329502",
+    "authorizedBy": "user",
+    "authorizedAt": "2026-12-03T05:05:55.000Z",
+    "reason": "User explicitly confirmed skipping queue/RAM monitoring for this seed run; keep <=50 rows/batch, >=5 seconds between batches, INSERT-only, R1 and R3."
+  },
+  "r1": {
+    "seedOutbox": 0,
+    "pushDevices": 0,
+    "emailDeliveries": 0
+  },
+  "sqlPreflight": "PASS",
+  "monitoring": {
+    "ready": false,
+    "queues": {
+      "status": "WAIVED_NOT_CHECKED",
+      "reason": "User explicitly confirmed skipping queue/RAM monitoring for this seed run; keep <=50 rows/batch, >=5 seconds between batches, INSERT-only, R1 and R3."
+    },
+    "memory": {
+      "status": "WAIVED_NOT_CHECKED",
+      "reason": "User explicitly confirmed skipping queue/RAM monitoring for this seed run; keep <=50 rows/batch, >=5 seconds between batches, INSERT-only, R1 and R3."
+    }
+  },
+  "seedStartedAt": "2026-12-03T11:36:36.844Z",
+  "seedFinishedAt": "2026-12-03T12:18:27.808Z",
+  "completeSQL": true,
+  "apiAcceptance": {
+    "1": {
+      "expected": "115 login HTTP 200",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "2": {
+      "expected": 300,
+      "status": "FAIL",
+      "results": [
+        {
+          "http": 200,
+          "totalItems": 319,
+          "seedItems": 300
+        }
+      ]
+    },
+    "3": {
+      "expected": 120,
+      "status": "FAIL",
+      "results": [
+        {
+          "http": 200,
+          "totalItems": 125,
+          "seedItems": 120
+        }
+      ]
+    },
+    "4": {
+      "expected": "10 per ward",
+      "status": "FAIL",
+      "results": [
+        {
+          "ward": "Phường Hải Vân",
+          "http": 200,
+          "totalItems": 11,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Liên Chiểu",
+          "http": 200,
+          "totalItems": 11,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Hòa Khánh",
+          "http": 200,
+          "totalItems": 13,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Thanh Khê",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Hải Châu",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Hòa Cường",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Cẩm Lệ",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Sơn Trà",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường An Hải",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Ngũ Hành Sơn",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường An Khê",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Hòa Xuân",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Ba Đình",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Ngọc Hà",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Thục Phán",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Nùng Trí Cao",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Hà Giang 2",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Hà Giang 1",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Điện Biên Phủ",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Mường Lay",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Đoàn Kết",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Tân Phong",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Tô Hiệu",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Chiềng An",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Lào Cai",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Cam Đường",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Đức Xuân",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Bắc Kạn",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Đông Kinh",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        },
+        {
+          "ward": "Phường Lương Văn Tri",
+          "http": 200,
+          "totalItems": 10,
+          "seedItems": 10
+        }
+      ]
+    },
+    "5": {
+      "expected": "20 per landlord",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "6": {
+      "expected": "1 active per tenant",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "7": {
+      "expected": [
+        9,
+        8,
+        7
+      ],
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "8": {
+      "expected": "99 or 100",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "9": {
+      "expected": "3 per tenant",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "10": {
+      "expected": "100 messages / 15 conversations / 5 tenants",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "11": {
+      "expected": "50 notifications, 20 unread per tenant",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "12": {
+      "expected": "50 per landlord",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "13": {
+      "expected": "20 per landlord: 8/6/4/2",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Common password unavailable; SQL seed is independent of authenticated API acceptance"
+    },
+    "14": {
+      "expected": "0 push devices and no email/FCM sends",
+      "status": "NOT_RUN",
+      "results": [],
+      "reason": "Need current Community SQL safety evidence and complete email/FCM log window"
+    },
+    "15": {
+      "expected": "All RabbitMQ queues including ready/unacked and DLQ empty",
+      "status": "WAIVED",
+      "results": [],
+      "reason": "Queue/RAM monitoring explicitly waived by user for this seed run"
+    }
+  },
+  "publicRooms": {
+    "http": 200,
+    "totalItems": 1406,
+    "seedAvailable": 1400,
+    "expectedSeedAvailable": 1400,
+    "status": "PASS"
+  },
+  "apiMonitoring": {
+    "ready": false,
+    "queues": {
+      "status": "WAIVED_NOT_CHECKED",
+      "reason": "User explicitly confirmed skipping queue/RAM monitoring for this seed run; keep <=50 rows/batch, >=5 seconds between batches, INSERT-only, R1 and R3."
+    },
+    "memory": {
+      "status": "WAIVED_NOT_CHECKED",
+      "reason": "User explicitly confirmed skipping queue/RAM monitoring for this seed run; keep <=50 rows/batch, >=5 seconds between batches, INSERT-only, R1 and R3."
+    }
+  },
+  "apiAcceptancePassed": false,
+  "finishedAt": "2026-12-03T12:19:48.010Z",
+  "insertedThisRun": 17050
+}

@@ -1,0 +1,1045 @@
+{
+  "service": "community",
+  "mode": "apply",
+  "specDigest": "bfe80bb6808cfcc1abb1c0e26a0646770a48769d2ebc2531bbce30795c329502",
+  "apiBase": "http://3.26.114.197/api/v1",
+  "databaseFingerprint": "29c9ea21c2365530e3d452768e58ded1bb94958761780ae962d84297afd6ed01",
+  "startedAt": "2026-12-03T07:33:25.384Z",
+  "status": "RUNNING",
+  "tables": {
+    "conversations": {
+      "expected": 215,
+      "totalBefore": 253,
+      "seedBefore": 215,
+      "matching": 215,
+      "missing": 0,
+      "inserted": 0,
+      "conflictingIds": []
+    },
+    "conversation_members": {
+      "expected": 515,
+      "totalBefore": 604,
+      "seedBefore": 515,
+      "matching": 515,
+      "missing": 0,
+      "inserted": 0,
+      "conflictingIds": []
+    },
+    "messages": {
+      "expected": 21500,
+      "totalBefore": 9037,
+      "seedBefore": 8900,
+      "matching": 8900,
+      "missing": 12600,
+      "inserted": 850,
+      "conflictingIds": []
+    },
+    "notifications": {
+      "expected": 5000,
+      "totalBefore": 104,
+      "seedBefore": 0,
+      "matching": 0,
+      "missing": 5000,
+      "inserted": 0,
+      "conflictingIds": []
+    },
+    "issue_reports": {
+      "expected": 300,
+      "totalBefore": 7,
+      "seedBefore": 0,
+      "matching": 0,
+      "missing": 300,
+      "inserted": 0,
+      "conflictingIds": []
+    }
+  },
+  "planValidation": {
+    "valid": true,
+    "counts": {
+      "users": 115,
+      "landlord_profiles": 15,
+      "tenant_user_projections": 100,
+      "buildings": 300,
+      "rooms": 1500,
+      "contracts": 120,
+      "contract_members": 120,
+      "roommate_profiles": 100,
+      "meter_readings": 750,
+      "conversations": 215,
+      "conversation_members": 515,
+      "messages": 21500,
+      "notifications": 5000,
+      "issue_reports": 300
+    },
+    "tableDigests": {
+      "users": "c8fe49062832455a7e835862aba201481ae3a498ca77cfcca005f802f469aa0c",
+      "landlord_profiles": "c67a8bfe90590c55dcc339d968b7751da4f0fa4f60439d84ce2f9de74a62398c",
+      "tenant_user_projections": "9960eaeebee0bb72dff4948aee0292a4a2fa732d2055aa9d8584c7e70f6a8914",
+      "buildings": "034b7364f2c7b07232988e3aefb2b784d4ae0201277955bdb41af6c22c8d5391",
+      "rooms": "34d7061cebe58e57f5f8a442c6d51ab92d50f2c48a7b3254f13ba3ccbb422d1a",
+      "contracts": "fdc13340fa067bb1cde614f961057c27cc2bcd4e7c7c6b05cee212a9c77d84a6",
+      "contract_members": "d49db88220e36d23d70ba0cfc5e4d48d31339d05b2e91db2103d69f97a1d958b",
+      "roommate_profiles": "5e078eaf16c1f22b89d0e9843f1c31a42712ce1f4a02d56fb0f7436408da88c0",
+      "meter_readings": "7705a267e97bee7cbe9adfe933d1df129b2d0bb760d14e82826ad0fc84f8a184",
+      "conversations": "09a800e68f05ea5a0a63301b31f0343b6b56791b8e9e5934a8563b76400bf2a2",
+      "conversation_members": "1b28d5f299318380d90e3ed14af3224cbe57657d6812ac9302bc3bddd56d777d",
+      "messages": "eb64e8259f4b1afb254a1c36bab6464c1f89de8590bd42a0627fb798a0cb470b",
+      "notifications": "db7d469c14b5f0c410850e7428c7f726423b1b20c5fcf83ce876965889d968c5",
+      "issue_reports": "8b3b644cd90a8d4d9376f7d91def4b654b169376d7da92055d3fd6c426c99f9c"
+    },
+    "userReferenceDigest": "8aa225cac598a77ec1964cb6de20d236eeb73693e0746bce850dd677e15f2756",
+    "tenancyReferenceDigest": "e3179f88e8a75eb314c38c7eaaf40b1013f291853e1285b6bec92dac46d98574"
+  },
+  "planDigest": "7b703f6ef48499104b996378c841177c226b2c31762a94ed8ee55be19522acc6",
+  "userReferenceDigest": "8aa225cac598a77ec1964cb6de20d236eeb73693e0746bce850dd677e15f2756",
+  "tenancyReferenceDigest": "e3179f88e8a75eb314c38c7eaaf40b1013f291853e1285b6bec92dac46d98574",
+  "monitoringWaiver": {
+    "scope": "queue-and-ram-only",
+    "specDigest": "bfe80bb6808cfcc1abb1c0e26a0646770a48769d2ebc2531bbce30795c329502",
+    "authorizedBy": "user",
+    "authorizedAt": "2026-12-03T05:05:55.000Z",
+    "reason": "User explicitly confirmed skipping queue/RAM monitoring for this seed run; keep <=50 rows/batch, >=5 seconds between batches, INSERT-only, R1 and R3."
+  },
+  "schema": {
+    "columns": [
+      {
+        "table_name": "conversation_members",
+        "column_name": "id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "uuid_generate_v4()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "created_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "updated_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "is_deleted",
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "conversation_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "participant_type",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 20
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "user_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "display_name",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 254
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "system_participant_key",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 100
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "role",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 20
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "status",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": "'active'::character varying",
+        "character_maximum_length": 20
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "joined_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "left_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "left_sequence",
+        "data_type": "bigint",
+        "udt_name": "int8",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversation_members",
+        "column_name": "last_read_sequence",
+        "data_type": "bigint",
+        "udt_name": "int8",
+        "is_nullable": "NO",
+        "column_default": "'0'::bigint",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversations",
+        "column_name": "id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "uuid_generate_v4()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversations",
+        "column_name": "created_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversations",
+        "column_name": "updated_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversations",
+        "column_name": "is_deleted",
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversations",
+        "column_name": "kind",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 20
+      },
+      {
+        "table_name": "conversations",
+        "column_name": "context_type",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 20
+      },
+      {
+        "table_name": "conversations",
+        "column_name": "context_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversations",
+        "column_name": "direct_pair_key",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 73
+      },
+      {
+        "table_name": "conversations",
+        "column_name": "title",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 255
+      },
+      {
+        "table_name": "conversations",
+        "column_name": "avatar_media_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "conversations",
+        "column_name": "created_by_user_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "uuid_generate_v4()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "created_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "updated_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "is_deleted",
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "room_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "building_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "contract_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "creator_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "title",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 255
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "description",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 500
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "category",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 20
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "urgency",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 20
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "status",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 20
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "closed_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "assigned_to",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 500
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "repair_cost",
+        "data_type": "integer",
+        "udt_name": "int4",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "issue_reports",
+        "column_name": "resolution_note",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 500
+      },
+      {
+        "table_name": "messages",
+        "column_name": "id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "uuid_generate_v4()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "messages",
+        "column_name": "created_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "messages",
+        "column_name": "updated_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "messages",
+        "column_name": "is_deleted",
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "messages",
+        "column_name": "conversation_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "messages",
+        "column_name": "sender_member_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "messages",
+        "column_name": "sender_name_snapshot",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 254
+      },
+      {
+        "table_name": "messages",
+        "column_name": "client_message_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "messages",
+        "column_name": "message_type",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 20
+      },
+      {
+        "table_name": "messages",
+        "column_name": "content",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 4000
+      },
+      {
+        "table_name": "messages",
+        "column_name": "payload",
+        "data_type": "jsonb",
+        "udt_name": "jsonb",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "messages",
+        "column_name": "sequence",
+        "data_type": "bigint",
+        "udt_name": "int8",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "messages",
+        "column_name": "media_ids",
+        "data_type": "ARRAY",
+        "udt_name": "_uuid",
+        "is_nullable": "NO",
+        "column_default": "'{}'::uuid[]",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "messages",
+        "column_name": "reply_to_message_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": "uuid_generate_v4()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "created_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "updated_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "is_deleted",
+        "data_type": "boolean",
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "recipient_user_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "source_service",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 100
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "event_id",
+        "data_type": "uuid",
+        "udt_name": "uuid",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "type",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 20
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "title",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 255
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "body",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 2000
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "deep_link",
+        "data_type": "character varying",
+        "udt_name": "varchar",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 2048
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "data",
+        "data_type": "jsonb",
+        "udt_name": "jsonb",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "notifications",
+        "column_name": "read_at",
+        "data_type": "timestamp with time zone",
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      }
+    ],
+    "constraints": [
+      {
+        "table_name": "conversation_members",
+        "conname": "CHK_conversation_members_participant_role",
+        "contype": "c",
+        "definition": "CHECK (((((participant_type)::text = 'user'::text) AND (user_id IS NOT NULL) AND (system_participant_key IS NULL) AND ((role)::text = ANY ((ARRAY['admin'::character varying, 'member'::character varying])::text[]))) OR (((participant_type)::text = 'system'::text) AND (user_id IS NULL) AND (system_participant_key IS NOT NULL) AND ((role)::text = 'system'::text))))"
+      },
+      {
+        "table_name": "conversation_members",
+        "conname": "CHK_conversation_members_sequences_non_negative",
+        "contype": "c",
+        "definition": "CHECK (((last_read_sequence >= 0) AND ((left_sequence IS NULL) OR (left_sequence >= 0))))"
+      },
+      {
+        "table_name": "conversation_members",
+        "conname": "CHK_conversation_members_status_boundary",
+        "contype": "c",
+        "definition": "CHECK (((((status)::text = 'active'::text) AND (left_at IS NULL) AND (left_sequence IS NULL)) OR (((status)::text = 'read_only'::text) AND (left_at IS NOT NULL) AND (left_sequence IS NOT NULL))))"
+      },
+      {
+        "table_name": "conversations",
+        "conname": "CHK_conversations_context_pair",
+        "contype": "c",
+        "definition": "CHECK ((((context_type IS NULL) AND (context_id IS NULL)) OR ((context_type IS NOT NULL) AND (context_id IS NOT NULL))))"
+      },
+      {
+        "table_name": "conversations",
+        "conname": "CHK_conversations_context_type",
+        "contype": "c",
+        "definition": "CHECK (((context_type IS NULL) OR ((context_type)::text = ANY ((ARRAY['contract'::character varying, 'building'::character varying])::text[]))))"
+      },
+      {
+        "table_name": "conversations",
+        "conname": "CHK_conversations_kind_direct_pair_key",
+        "contype": "c",
+        "definition": "CHECK (((((kind)::text = 'direct'::text) AND (direct_pair_key IS NOT NULL)) OR (((kind)::text = 'group'::text) AND (direct_pair_key IS NULL))))"
+      },
+      {
+        "table_name": "conversations",
+        "conname": "CHK_conversations_title_non_empty",
+        "contype": "c",
+        "definition": "CHECK (((title IS NULL) OR (length(btrim((title)::text)) > 0)))"
+      },
+      {
+        "table_name": "issue_reports",
+        "conname": "CHK_issue_reports_category",
+        "contype": "c",
+        "definition": "CHECK (((category)::text = ANY ((ARRAY['PLUMBING'::character varying, 'ELECTRICAL'::character varying, 'APPLIANCE'::character varying, 'STRUCTURAL'::character varying, 'SECURITY'::character varying, 'OTHER'::character varying])::text[])))"
+      },
+      {
+        "table_name": "issue_reports",
+        "conname": "CHK_issue_reports_closed_at",
+        "contype": "c",
+        "definition": "CHECK ((((status)::text = ANY ((ARRAY['resolved'::character varying, 'cancelled'::character varying])::text[])) = (closed_at IS NOT NULL)))"
+      },
+      {
+        "table_name": "issue_reports",
+        "conname": "CHK_issue_reports_description",
+        "contype": "c",
+        "definition": "CHECK (((description IS NULL) OR ((length(btrim((description)::text)) >= 1) AND (length(btrim((description)::text)) <= 500))))"
+      },
+      {
+        "table_name": "issue_reports",
+        "conname": "CHK_issue_reports_status",
+        "contype": "c",
+        "definition": "CHECK (((status)::text = ANY ((ARRAY['open'::character varying, 'in_progress'::character varying, 'resolved'::character varying, 'cancelled'::character varying])::text[])))"
+      },
+      {
+        "table_name": "issue_reports",
+        "conname": "CHK_issue_reports_title",
+        "contype": "c",
+        "definition": "CHECK (((length(btrim((title)::text)) >= 1) AND (length(btrim((title)::text)) <= 255)))"
+      },
+      {
+        "table_name": "issue_reports",
+        "conname": "CHK_issue_reports_urgency",
+        "contype": "c",
+        "definition": "CHECK (((urgency)::text = ANY ((ARRAY['LOW'::character varying, 'MEDIUM'::character varying, 'HIGH'::character varying, 'EMERGENCY'::character varying])::text[])))"
+      },
+      {
+        "table_name": "messages",
+        "conname": "CHK_messages_sequence_positive",
+        "contype": "c",
+        "definition": "CHECK ((sequence > 0))"
+      },
+      {
+        "table_name": "messages",
+        "conname": "CHK_messages_single_media",
+        "contype": "c",
+        "definition": "CHECK ((cardinality(media_ids) <= 1))"
+      },
+      {
+        "table_name": "messages",
+        "conname": "CHK_messages_type_v2",
+        "contype": "c",
+        "definition": "CHECK (((message_type)::text = ANY ((ARRAY['text'::character varying, 'image'::character varying, 'video'::character varying, 'file'::character varying, 'system'::character varying, 'bot'::character varying])::text[])))"
+      },
+      {
+        "table_name": "conversation_members",
+        "conname": "FK_conversation_members_conversation_id",
+        "contype": "f",
+        "definition": "FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE RESTRICT"
+      },
+      {
+        "table_name": "messages",
+        "conname": "FK_messages_conversation_id",
+        "contype": "f",
+        "definition": "FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE RESTRICT"
+      },
+      {
+        "table_name": "messages",
+        "conname": "FK_messages_reply_to_message_id",
+        "contype": "f",
+        "definition": "FOREIGN KEY (reply_to_message_id) REFERENCES messages(id) ON DELETE RESTRICT"
+      },
+      {
+        "table_name": "messages",
+        "conname": "FK_messages_sender_member_id",
+        "contype": "f",
+        "definition": "FOREIGN KEY (sender_member_id) REFERENCES conversation_members(id) ON DELETE RESTRICT"
+      },
+      {
+        "table_name": "messages",
+        "conname": "PK_18325f38ae6de43878487eff986",
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "conversation_members",
+        "conname": "PK_33146a476696a973a14d931e675",
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "notifications",
+        "conname": "PK_6a72c3c0f683f6462415e653c3a",
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "issue_reports",
+        "conname": "PK_d0f5b1e6e4853c6c5265b235e5e",
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "conversations",
+        "conname": "PK_ee34f4f7ced4ec8681f26bf04ef",
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      }
+    ],
+    "indexes": [
+      {
+        "tablename": "conversation_members",
+        "indexname": "PK_33146a476696a973a14d931e675",
+        "indexdef": "CREATE UNIQUE INDEX \"PK_33146a476696a973a14d931e675\" ON public.conversation_members USING btree (id)"
+      },
+      {
+        "tablename": "conversation_members",
+        "indexname": "IDX_conversation_members_conversation_status",
+        "indexdef": "CREATE INDEX \"IDX_conversation_members_conversation_status\" ON public.conversation_members USING btree (conversation_id, status)"
+      },
+      {
+        "tablename": "conversation_members",
+        "indexname": "UQ_conversation_members_system_participant",
+        "indexdef": "CREATE UNIQUE INDEX \"UQ_conversation_members_system_participant\" ON public.conversation_members USING btree (conversation_id, system_participant_key) WHERE (((participant_type)::text = 'system'::text) AND (system_participant_key IS NOT NULL))"
+      },
+      {
+        "tablename": "conversation_members",
+        "indexname": "UQ_conversation_members_user",
+        "indexdef": "CREATE UNIQUE INDEX \"UQ_conversation_members_user\" ON public.conversation_members USING btree (conversation_id, user_id) WHERE (((participant_type)::text = 'user'::text) AND (user_id IS NOT NULL))"
+      },
+      {
+        "tablename": "conversations",
+        "indexname": "PK_ee34f4f7ced4ec8681f26bf04ef",
+        "indexdef": "CREATE UNIQUE INDEX \"PK_ee34f4f7ced4ec8681f26bf04ef\" ON public.conversations USING btree (id)"
+      },
+      {
+        "tablename": "conversations",
+        "indexname": "UQ_conversations_context",
+        "indexdef": "CREATE UNIQUE INDEX \"UQ_conversations_context\" ON public.conversations USING btree (context_type, context_id)"
+      },
+      {
+        "tablename": "conversations",
+        "indexname": "UQ_conversations_direct_pair_key",
+        "indexdef": "CREATE UNIQUE INDEX \"UQ_conversations_direct_pair_key\" ON public.conversations USING btree (direct_pair_key)"
+      },
+      {
+        "tablename": "issue_reports",
+        "indexname": "PK_d0f5b1e6e4853c6c5265b235e5e",
+        "indexdef": "CREATE UNIQUE INDEX \"PK_d0f5b1e6e4853c6c5265b235e5e\" ON public.issue_reports USING btree (id)"
+      },
+      {
+        "tablename": "issue_reports",
+        "indexname": "IDX_issue_reports_room_created",
+        "indexdef": "CREATE INDEX \"IDX_issue_reports_room_created\" ON public.issue_reports USING btree (room_id, created_at)"
+      },
+      {
+        "tablename": "issue_reports",
+        "indexname": "IDX_issue_reports_contract_created",
+        "indexdef": "CREATE INDEX \"IDX_issue_reports_contract_created\" ON public.issue_reports USING btree (contract_id, created_at)"
+      },
+      {
+        "tablename": "messages",
+        "indexname": "PK_18325f38ae6de43878487eff986",
+        "indexdef": "CREATE UNIQUE INDEX \"PK_18325f38ae6de43878487eff986\" ON public.messages USING btree (id)"
+      },
+      {
+        "tablename": "messages",
+        "indexname": "IDX_messages_conversation_created_at",
+        "indexdef": "CREATE INDEX \"IDX_messages_conversation_created_at\" ON public.messages USING btree (conversation_id, sequence)"
+      },
+      {
+        "tablename": "messages",
+        "indexname": "UQ_messages_sender_client_id",
+        "indexdef": "CREATE UNIQUE INDEX \"UQ_messages_sender_client_id\" ON public.messages USING btree (sender_member_id, client_message_id) WHERE (client_message_id IS NOT NULL)"
+      },
+      {
+        "tablename": "messages",
+        "indexname": "UQ_messages_conversation_sequence",
+        "indexdef": "CREATE UNIQUE INDEX \"UQ_messages_conversation_sequence\" ON public.messages USING btree (conversation_id, sequence)"
+      },
+      {
+        "tablename": "notifications",
+        "indexname": "PK_6a72c3c0f683f6462415e653c3a",
+        "indexdef": "CREATE UNIQUE INDEX \"PK_6a72c3c0f683f6462415e653c3a\" ON public.notifications USING btree (id)"
+      },
+      {
+        "tablename": "notifications",
+        "indexname": "IDX_notifications_recipient_created",
+        "indexdef": "CREATE INDEX \"IDX_notifications_recipient_created\" ON public.notifications USING btree (recipient_user_id, created_at, id)"
+      },
+      {
+        "tablename": "notifications",
+        "indexname": "UQ_notifications_event_recipient",
+        "indexdef": "CREATE UNIQUE INDEX \"UQ_notifications_event_recipient\" ON public.notifications USING btree (source_service, event_id, recipient_user_id)"
+      }
+    ],
+    "migrations": [
+      {
+        "id": 1,
+        "name": "CreateOutboxAndInboxTables1760500000000",
+        "timestamp": "1760500000000"
+      },
+      {
+        "id": 2,
+        "name": "AddOutboxSequence1760600000000",
+        "timestamp": "1760600000000"
+      },
+      {
+        "id": 3,
+        "name": "AddCommunityTables1793802536641",
+        "timestamp": "1793802536641"
+      },
+      {
+        "id": 4,
+        "name": "AddMessageMediaIds1794042677741",
+        "timestamp": "1794042677741"
+      },
+      {
+        "id": 5,
+        "name": "EnforceSingleMessageMedia1794044531724",
+        "timestamp": "1794044531724"
+      },
+      {
+        "id": 6,
+        "name": "AddContractContextEvents1794383495178",
+        "timestamp": "1794383495178"
+      },
+      {
+        "id": 7,
+        "name": "AddMessageReplyTo1794496738151",
+        "timestamp": "1794496738151"
+      },
+      {
+        "id": 8,
+        "name": "AddChatAttachmentTypes1794576603555",
+        "timestamp": "1794576603555"
+      },
+      {
+        "id": 9,
+        "name": "CreateIssueReportsTable1795017701687",
+        "timestamp": "1795017701687"
+      }
+    ],
+    "triggers": [],
+    "rules": [],
+    "entityHooksDisabled": true,
+    "subscribersDisabled": true
+  },
+  "r1": {
+    "seedOutbox": 0,
+    "pushDevices": 0,
+    "emailDeliveries": 0
+  },
+  "sqlPreflight": "PASS",
+  "monitoring": {
+    "ready": false,
+    "queues": {
+      "status": "WAIVED_NOT_CHECKED",
+      "reason": "User explicitly confirmed skipping queue/RAM monitoring for this seed run; keep <=50 rows/batch, >=5 seconds between batches, INSERT-only, R1 and R3."
+    },
+    "memory": {
+      "status": "WAIVED_NOT_CHECKED",
+      "reason": "User explicitly confirmed skipping queue/RAM monitoring for this seed run; keep <=50 rows/batch, >=5 seconds between batches, INSERT-only, R1 and R3."
+    }
+  },
+  "seedStartedAt": "2026-12-03T07:34:36.870Z"
+}

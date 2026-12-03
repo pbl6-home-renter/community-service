@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "namespace": "197da045-2976-5313-b83f-ae8d573930f0",
+  "anchor": "2026-12-03T03:56:20.299Z",
+  "apiBase": "http://3.26.114.197/api/v1",
+  "areas": [
+    {
+      "provinceCode": "48",
+      "provinceName": "Thành phố Đà Nẵng",
+      "wardCode": "20194",
+      "wardName": "Phường Hải Vân"
+    },
+    {
+      "provinceCode": "48",
+      "provinceName": "Thành phố Đà Nẵng",
+      "wardCode": "20197",
+      "wardName": "Phường Liên Chiểu"
+    },
+    {
+      "provinceCode": "48",
+      "provinceName": "Thành phố Đà Nẵng",
+      "wardCode": "20200",
+      "wardName": "Phường Hòa Khánh"
+    },
+    {
+      "provinceCode": "48",
+      "provinceName": "Thành phố Đà Nẵng",
+      "wardCode": "20209",
+      "wardName": "Phường Thanh Khê"
+    },
+    {
+      "provinceCode": "48",
+      "provinceName": "Thành phố Đà Nẵng",
+      "wardCode": "20242",
+      "wardName": "Phường Hải Châu"
+    },
+    {
+      "provinceCode": "48",
+      "provinceName": "Thành phố Đà Nẵng",
+      "wardCode": "20257",
+      "wardName": "Phường Hòa Cường"
+    },
+    {
+      "provinceCode": "48",
+      "provinceName": "Thành phố Đà Nẵng",
+      "wardCode": "20260",
+      "wardName": "Phường Cẩm Lệ"
+    },
+    {
+      "provinceCode": "48",
+      "provinceName": "Thành phố Đà Nẵng",
+      "wardCode": "20263",
+      "wardName": "Phường Sơn Trà"
+    },
+    {
+      "provinceCode": "48",
+      "provinceName": "Thành phố Đà Nẵng",
+      "wardCode": "20275",
+      "wardName": "Phường An Hải"
+    },
+    {
+      "provinceCode": "48",
+      "provinceName": "Thành phố Đà Nẵng",
+      "wardCode": "20285",
+      "wardName": "Phường Ngũ Hành Sơn"
+    },
+    {
+      "provinceCode": "48",
+      "provinceName": "Thành phố Đà Nẵng",
+      "wardCode": "20305",
+      "wardName": "Phường An Khê"
+    },
+    {
+      "provinceCode": "48",
+      "provinceName": "Thành phố Đà Nẵng",
+      "wardCode": "20314",
+      "wardName": "Phường Hòa Xuân"
+    },
+    {
+      "provinceCode": "01",
+      "provinceName": "Thành phố Hà Nội",
+      "wardCode": "00004",
+      "wardName": "Phường Ba Đình"
+    },
+    {
+      "provinceCode": "01",
+      "provinceName": "Thành phố Hà Nội",
+      "wardCode": "00008",
+      "wardName": "Phường Ngọc Hà"
+    },
+    {
+      "provinceCode": "04",
+      "provinceName": "Tỉnh Cao Bằng",
+      "wardCode": "01273",
+      "wardName": "Phường Thục Phán"
+    },
+    {
+      "provinceCode": "04",
+      "provinceName": "Tỉnh Cao Bằng",
+      "wardCode": "01279",
+      "wardName": "Phường Nùng Trí Cao"
+    },
+    {
+      "provinceCode": "08",
+      "provinceName": "Tỉnh Tuyên Quang",
+      "wardCode": "00691",
+      "wardName": "Phường Hà Giang 2"
+    },
+    {
+      "provinceCode": "08",
+      "provinceName": "Tỉnh Tuyên Quang",
+      "wardCode": "00694",
+      "wardName": "Phường Hà Giang 1"
+    },
+    {
+      "provinceCode": "11",
+      "provinceName": "Tỉnh Điện Biên",
+      "wardCode": "03127",
+      "wardName": "Phường Điện Biên Phủ"
+    },
+    {
+      "provinceCode": "11",
+      "provinceName": "Tỉnh Điện Biên",
+      "wardCode": "03151",
+      "wardName": "Phường Mường Lay"
+    },
+    {
+      "provinceCode": "12",
+      "provinceName": "Tỉnh Lai Châu",
+      "wardCode": "03388",
+      "wardName": "Phường Đoàn Kết"
+    },
+    {
+      "provinceCode": "12",
+      "provinceName": "Tỉnh Lai Châu",
+      "wardCode": "03408",
+      "wardName": "Phường Tân Phong"
+    },
+    {
+      "provinceCode": "14",
+      "provinceName": "Tỉnh Sơn La",
+      "wardCode": "03646",
+      "wardName": "Phường Tô Hiệu"
+    },
+    {
+      "provinceCode": "14",
+      "provinceName": "Tỉnh Sơn La",
+      "wardCode": "03664",
+      "wardName": "Phường Chiềng An"
+    },
+    {
+      "provinceCode": "15",
+      "provinceName": "Tỉnh Lào Cai",
+      "wardCode": "02647",
+      "wardName": "Phường Lào Cai"
+    },
+    {
+      "provinceCode": "15",
+      "provinceName": "Tỉnh Lào Cai",
+      "wardCode": "02671",
+      "wardName": "Phường Cam Đường"
+    },
+    {
+      "provinceCode": "19",
+      "provinceName": "Tỉnh Thái Nguyên",
+      "wardCode": "01840",
+      "wardName": "Phường Đức Xuân"
+    },
+    {
+      "provinceCode": "19",
+      "provinceName": "Tỉnh Thái Nguyên",
+      "wardCode": "01843",
+      "wardName": "Phường Bắc Kạn"
+    },
+    {
+      "provinceCode": "20",
+      "provinceName": "Tỉnh Lạng Sơn",
+      "wardCode": "05977",
+      "wardName": "Phường Đông Kinh"
+    },
+    {
+      "provinceCode": "20",
+      "provinceName": "Tỉnh Lạng Sơn",
+      "wardCode": "05983",
+      "wardName": "Phường Lương Văn Tri"
+    }
+  ],
+  "passwordHashPlaceholder": "@COMMON_PASSWORD_HASH@",
+  "counts": {
+    "users": 115,
+    "landlord_profiles": 15,
+    "tenant_user_projections": 100,
+    "buildings": 300,
+    "rooms": 1500,
+    "contracts": 120,
+    "contract_members": 120,
+    "roommate_profiles": 100,
+    "meter_readings": 750,
+    "conversations": 215,
+    "conversation_members": 515,
+    "messages": 21500,
+    "notifications": 5000,
+    "issue_reports": 300
+  }
+}

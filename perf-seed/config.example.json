@@ -1,0 +1,41 @@
+{
+  "apiBase": "http://3.26.114.197/api/v1",
+  "targetConfirmed": false,
+  "expectedDatabaseFingerprint": "<sha256 of host|port|username|database path confirmed by operator>",
+  "ssl": true,
+  "rejectUnauthorized": false,
+  "runDirectory": "/home/<operator>/.local/state/rentify-perf-seed/v1",
+  "passwordFile": "/home/<operator>/.local/state/rentify-perf-seed/v1/common-password.txt",
+  "passwordHashFile": "/home/<operator>/.local/state/rentify-perf-seed/v1/password-hash.txt",
+  "rabbitmq": {
+    "url": "http://<edge-host>:15672",
+    "envFile": "/private/path/rabbitmq-monitor.env",
+    "userKey": "RABBITMQ_MONITOR_USER",
+    "passwordKey": "RABBITMQ_MONITOR_PASSWORD"
+  },
+  "memoryHosts": [
+    {
+      "host": "edge",
+      "containers": [
+        "<actual running container names>"
+      ],
+      "command": [
+        "/path/to/existing-ram-adapter",
+        "edge"
+      ]
+    },
+    {
+      "host": "internal",
+      "containers": [
+        "<actual running container names>"
+      ],
+      "command": [
+        "/path/to/existing-ram-adapter",
+        "internal"
+      ]
+    }
+  ],
+  "deliveryLogCommand": [
+    "/path/to/existing-email-fcm-log-adapter"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "service": "community",
+  "mode": "read-only-db-audit",
+  "startedAt": "2026-12-03T12:57:51.705Z",
+  "specDigest": "bfe80bb6808cfcc1abb1c0e26a0646770a48769d2ebc2531bbce30795c329502",
+  "planDigest": "7b703f6ef48499104b996378c841177c226b2c31762a94ed8ee55be19522acc6",
+  "userReferenceDigest": "8aa225cac598a77ec1964cb6de20d236eeb73693e0746bce850dd677e15f2756",
+  "tenancyReferenceDigest": "e3179f88e8a75eb314c38c7eaaf40b1013f291853e1285b6bec92dac46d98574",
+  "tables": {
+    "conversations": {
+      "expected": 215,
+      "actual": 215,
+      "totalIncludingOldData": 253,
+      "matched": 215,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "conversation_members": {
+      "expected": 515,
+      "actual": 515,
+      "totalIncludingOldData": 604,
+      "matched": 515,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "messages": {
+      "expected": 21500,
+      "actual": 21500,
+      "totalIncludingOldData": 21637,
+      "matched": 21500,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "notifications": {
+      "expected": 5000,
+      "actual": 5000,
+      "totalIncludingOldData": 5104,
+      "matched": 5000,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    },
+    "issue_reports": {
+      "expected": 300,
+      "actual": 300,
+      "totalIncludingOldData": 307,
+      "matched": 300,
+      "missing": 0,
+      "different": 0,
+      "differenceColumns": [],
+      "passwordCompared": true,
+      "pass": true
+    }
+  },
+  "breakdowns": {
+    "conversationTypes": [
+      {
+        "kind": "group",
+        "context_type": "contract",
+        "count": 100
+      },
+      {
+        "kind": "direct",
+        "context_type": null,
+        "count": 100
+      },
+      {
+        "kind": "group",
+        "context_type": "building",
+        "count": 15
+      }
+    ],
+    "messages": {
+      "conversations": 215,
+      "allHave100ContinuousSequences": true
+    },
+    "notifications": {
+      "tenants": 100,
+      "allHave50And20Unread": true
+    },
+    "issueStatus": [
+      {
+        "status": "open",
+        "count": 120
+      },
+      {
+        "status": "cancelled",
+        "count": 30
+      },
+      {
+        "status": "in_progress",
+        "count": 90
+      },
+      {
+        "status": "resolved",
+        "count": 60
+      }
+    ]
+  },
+  "databaseWrites": 0,
+  "status": "SQL_AUDIT_PASS",
+  "finishedAt": "2026-12-03T12:58:07.639Z"
+}

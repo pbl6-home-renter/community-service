@@ -1,0 +1,12 @@
+{
+  "service": "community",
+  "mode": "check-opt-in",
+  "specDigest": "",
+  "apiBase": "",
+  "databaseFingerprint": "",
+  "startedAt": "2026-12-03T13:40:56.767Z",
+  "status": "DEFAULT_SEED_OPT_IN_VERIFIED",
+  "tables": {},
+  "finishedAt": "2026-12-03T13:40:56.768Z",
+  "insertedThisRun": 0
+}

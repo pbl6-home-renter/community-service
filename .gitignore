@@ -28,3 +28,6 @@ yarn-debug.log*
 .env
 .env.*
 !.env.example
+
+# Private perf seed credentials and runtime configuration
+.perf-seed-private/
