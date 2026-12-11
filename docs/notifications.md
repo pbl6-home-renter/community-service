@@ -53,8 +53,8 @@ Routing key và `eventType` đều là `notification.requested`. Validator:
 
 | Trường | Bắt buộc | Quy ước |
 |---|---|---|
-| `sourceService` | có | Tên service nguồn, ≤ 100 ký tự (`identity`, `tenancy-service`, `community-service`). |
-| `recipientUserIds` | có | UUID người nhận, ≥ 1. **Không** gửi cho chính người thực hiện thao tác. |
+| `sourceService` | có | Tên service nguồn, ≤ 100 ký tự (`identity`, `tenancy-service`, `community-service`, `payment-service`). |
+| `recipientUserIds` | có | UUID người nhận, ≥ 1. Thông thường không gửi cho chính người thực hiện; Payment vẫn gửi landlord theo P14-D110/D111, kể cả khi landlord là người ghi thu/điều chỉnh/hoàn. |
 | `notification.type` | có | Một trong `invoice`, `issue`, `system`. Quyết định nhóm cài đặt push (`notification_preferences`). Không thêm type mới khi chưa có quyết định PM. |
 | `notification.title` | có | ≤ 255 ký tự. Mã hằng số khai báo trong class constant của service nguồn (mẫu: `UserNotificationCodeConstant`, `ContractNotificationCodeConstant`), không viết câu hiển thị trong BE. Client dịch theo `messageKey`. |
 | `notification.body` | có | ≤ 2000 ký tự, như `title`. |
@@ -92,10 +92,23 @@ Locked recipients may read and mark their own notifications and read their notif
 | `building.approved` / `building.rejected` | tenancy-service | `system` | Landlord của tòa | `buildingId`, `buildingName`, `note` | Đã có |
 | `building.pending_review` | tenancy-service | `system` | Admin | `buildingId`, `buildingName`, `landlordName` | Đã có (P12-05) |
 | `invoice.voided` | tenancy-service | `invoice` | Tenant của hợp đồng | `invoiceId`, `period`, `reason` | Đã có |
+| `payment.received` | payment-service | `invoice` | Landlord + tenant có account | `invoiceId`, `amount` (chuỗi số nguyên VND dương) | Producer P14-08b; kiểm consumer tại P14-08d |
+| `payment.refunded` | payment-service | `invoice` | Landlord + tenant có account | `invoiceId`, `amount` (chuỗi số nguyên VND dương đã hoàn) | Producer P14-08e; kiểm consumer tại P14-08d |
+| `payment.adjusted` | payment-service | `invoice` | Landlord + tenant có account | `invoiceId`, `delta` (chuỗi số nguyên VND có dấu, khác 0) | Producer P14-08f; kiểm consumer tại P14-08d |
 | `contract.activated`, `contract.checked_out` | tenancy-service | `system` | Tenant và thành viên hợp đồng | `contractId`, `contractCode`, `roomName`, `buildingName`, … | Đã có, trừ landlord thao tác |
 | `contract.member_added`, `contract.member_linked`, `contract.member_left` | tenancy-service | `system` | Theo từng sự kiện | `contractId`, `contractCode`, `memberName`, … | Đã có, lọc actor ở producer; auto-link gửi landlord của hợp đồng |
 
 Khi thêm hoặc đổi một `messageKey`, cập nhật bảng này trong cùng PR.
+
+### Payment snapshots (P14-08d)
+
+Ba event Payment dùng subscriber chung và queue `community.notification`; không cần consumer, type hoặc kênh push mới. Community giữ nguyên `title`, `body`, `deepLink` và `data` của producer. Producer Payment cung cấp fallback tiếng Anh từ `PaymentNotificationConstant`; client dịch theo `messageKey` nếu đã đăng ký. Translation registry của Web/Mobile thuộc repo client, không phải mapper dịch tại Community.
+
+Deep link của cả ba event là `/invoices/{invoiceId}`. `payment.adjusted` dùng `data.delta`, giữ dấu âm/dương; không đổi sang trị tuyệt đối hoặc gộp với `amount`. Contract P14-02 cũ liệt kê chung `amount`; các fixture P14-08f đã merge và task P14-08f xác định `delta` cho điều chỉnh. Community lưu `data` nguyên dạng, không đổi schema HTTP.
+
+Producer chỉ gửi account IDs đã liên kết. Tenant không có account không xuất hiện trong `recipientUserIds`, nhưng landlord vẫn nhận; mảng người nhận rỗng là envelope không hợp lệ. Community không tra lại Tenancy để lọc snapshot Payment, nên event đến trễ vẫn được lưu. Receipt, adjustment và refund khác nhau có event UUID riêng; redelivery giữ nguyên UUID.
+
+Lỗi ghi inbox/notification được ném ra, rollback cùng transaction và đi vào cơ chế retry của RabbitMQ. Socket/FCM chỉ chạy sau commit và là best-effort; mất push không làm mất bản ghi trong lịch sử. Fixture và biên bản P14-08d: `test/fixtures/payment-notifications/` và [p14-08d-verification.md](p14-08d-verification.md). Kết quả consumer/PostgreSQL không thay thế kiểm thử transport RabbitMQ.
 
 ## 6. Checklist thêm một thông báo mới
 

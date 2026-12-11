@@ -1,0 +1,118 @@
+{
+  "received": {
+    "id": "86375422-8979-45b9-b37f-cdbdd193c155",
+    "eventType": "notification.requested",
+    "routingKey": "notification.requested",
+    "aggregateType": "MoneyReceipt",
+    "aggregateId": "44444444-4444-4444-8444-444444444444",
+    "payload": {
+      "sourceService": "payment-service",
+      "recipientUserIds": [
+        "11111111-1111-4111-8111-111111111111",
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "notification": {
+        "type": "invoice",
+        "title": "Payment received",
+        "body": "A payment of 1250000 VND has been received for your invoice.",
+        "deepLink": "/invoices/33333333-3333-4333-8333-333333333333",
+        "data": {
+          "messageKey": "payment.received",
+          "invoiceId": "33333333-3333-4333-8333-333333333333",
+          "amount": "1250000"
+        }
+      }
+    },
+    "headers": {
+      "occurredAt": "2026-12-10T12:00:00.000Z"
+    },
+    "occurredAt": "2026-12-10T12:00:00.000Z"
+  },
+  "refunded": {
+    "id": "c1e69c1b-de3b-4ac0-867c-66a77422330c",
+    "eventType": "notification.requested",
+    "routingKey": "notification.requested",
+    "aggregateType": "InvoiceRefund",
+    "aggregateId": "55555555-5555-4555-8555-555555555555",
+    "payload": {
+      "sourceService": "payment-service",
+      "recipientUserIds": [
+        "11111111-1111-4111-8111-111111111111",
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "notification": {
+        "type": "invoice",
+        "title": "Excess payment refunded",
+        "body": "An excess payment of 100000 VND has been refunded for your invoice.",
+        "deepLink": "/invoices/33333333-3333-4333-8333-333333333333",
+        "data": {
+          "messageKey": "payment.refunded",
+          "invoiceId": "33333333-3333-4333-8333-333333333333",
+          "amount": "100000"
+        }
+      }
+    },
+    "headers": {
+      "occurredAt": "2026-12-10T12:00:00.000Z"
+    },
+    "occurredAt": "2026-12-10T12:00:00.000Z"
+  },
+  "adjustedIncrease": {
+    "id": "52f4c309-e6ac-4afe-904f-d68376143a53",
+    "eventType": "notification.requested",
+    "routingKey": "notification.requested",
+    "aggregateType": "LedgerEntry",
+    "aggregateId": "66666666-6666-4666-8666-666666666666",
+    "payload": {
+      "sourceService": "payment-service",
+      "recipientUserIds": [
+        "11111111-1111-4111-8111-111111111111",
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "notification": {
+        "type": "invoice",
+        "title": "Payment adjusted",
+        "body": "A manual payment for your invoice was adjusted by +200000 VND.",
+        "deepLink": "/invoices/33333333-3333-4333-8333-333333333333",
+        "data": {
+          "messageKey": "payment.adjusted",
+          "invoiceId": "33333333-3333-4333-8333-333333333333",
+          "delta": "200000"
+        }
+      }
+    },
+    "headers": {
+      "occurredAt": "2026-12-10T12:00:00.000Z"
+    },
+    "occurredAt": "2026-12-10T12:00:00.000Z"
+  },
+  "adjustedDecrease": {
+    "id": "6f265cf3-c39e-4243-a321-8c27a692a44c",
+    "eventType": "notification.requested",
+    "routingKey": "notification.requested",
+    "aggregateType": "LedgerEntry",
+    "aggregateId": "77777777-7777-4777-8777-777777777777",
+    "payload": {
+      "sourceService": "payment-service",
+      "recipientUserIds": [
+        "11111111-1111-4111-8111-111111111111",
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "notification": {
+        "type": "invoice",
+        "title": "Payment adjusted",
+        "body": "A manual payment for your invoice was adjusted by -100000 VND.",
+        "deepLink": "/invoices/33333333-3333-4333-8333-333333333333",
+        "data": {
+          "messageKey": "payment.adjusted",
+          "invoiceId": "33333333-3333-4333-8333-333333333333",
+          "delta": "-100000"
+        }
+      }
+    },
+    "headers": {
+      "occurredAt": "2026-12-10T12:00:00.000Z"
+    },
+    "occurredAt": "2026-12-10T12:00:00.000Z"
+  }
+}
