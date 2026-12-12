@@ -5,6 +5,7 @@ import { ContentMessageType } from '../../domain/constants/content-message-types
 import { MessageType } from '../../domain/enums/message-type.enum';
 import { MessagePayload } from '../../domain/types/message-payload.type';
 import { MessageReplyReference } from '../../domain/value-objects/message-reply-reference.vo';
+import { MessageViewerAccess } from './message-viewer-access.read-model';
 
 export interface MessagePageQuery extends CursorPageQuery {
   conversationId: Uuid;
@@ -47,6 +48,13 @@ export interface MessageSearchReadModel {
 }
 
 export interface MessagePageQueryPort {
+  /** Conversation existence and the caller's membership, in one round trip. */
+  findViewerAccess(
+    conversationId: Uuid,
+    actorUserId: Uuid,
+  ): Promise<MessageViewerAccess>;
+
+  /** Callers must check access first and cap maxSequence for read-only members. */
   findPage(
     query: MessagePageQuery,
   ): Promise<CursorPaginatedResult<MessageReadModel>>;
