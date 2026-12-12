@@ -23,6 +23,9 @@ import { ConversationParticipantType } from '../../domain/enums/conversation-par
       '"participant_type" = \'system\' AND "system_participant_key" IS NOT NULL',
   },
 )
+@Index('IDX_conversation_members_user_live', ['userId', 'conversationId'], {
+  where: '"participant_type" = \'user\' AND "is_deleted" = false',
+})
 @Index('IDX_conversation_members_conversation_status', [
   'conversationId',
   'status',
