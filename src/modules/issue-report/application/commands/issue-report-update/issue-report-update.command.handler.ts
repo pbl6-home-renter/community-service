@@ -29,16 +29,21 @@ export class IssueReportUpdateCommandHandler implements ICommandHandler<IssueRep
     private readonly outbox: OutboxRepository,
   ) {}
 
-  execute(command: IssueReportUpdateCommand): Promise<IssueReportEntity> {
+  /** The Tenancy HTTP lookup runs before the transaction; see cancel. */
+  async execute(command: IssueReportUpdateCommand): Promise<IssueReportEntity> {
+    const current = await this.reports.findById(command.issueId);
+    if (!current) throw new IssueReportNotFoundException();
+    const context = await this.contexts.byContract(current.contractId);
+
     return this.unitOfWork.run(async (transaction) => {
       const issue = await this.reports.findByIdForUpdate(
         command.issueId,
         transaction,
       );
       if (!issue) throw new IssueReportNotFoundException();
-      const context = await this.contexts.byContract(issue.contractId);
       if (
         !context ||
+        issue.contractId !== current.contractId ||
         context.roomId !== issue.roomId ||
         !IssueAccessService.canManage(command.actor, context)
       )

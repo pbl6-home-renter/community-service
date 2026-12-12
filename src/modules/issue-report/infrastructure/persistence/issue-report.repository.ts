@@ -16,12 +16,18 @@ export class TypeOrmIssueReportRepository implements IssueReportRepository {
     private readonly repository: Repository<IssueReportTypeormEntity>,
   ) {}
 
+  /**
+   * One INSERT ... ON CONFLICT instead of Repository.save(), which first
+   * SELECTs the row to decide between INSERT and UPDATE. The domain entity
+   * carries every column, updatedAt included.
+   */
   async save(
     issue: IssueReportEntity,
     context?: TransactionContext,
   ): Promise<void> {
-    await withTransaction(this.repository, context).save(
+    await withTransaction(this.repository, context).upsert(
       IssueReportMapper.toPersistence(issue),
+      { conflictPaths: ['id'], skipUpdateIfNoValuesChanged: false },
     );
   }
 
