@@ -7,6 +7,7 @@ import { Uuid } from 'shared/domain/value-objects/uuid.vo';
 import { ConversationMemberTypeormEntity } from 'modules/conversation-member/infrastructure/persistence/conversation-member.typeorm-entity';
 import { ConversationParticipantType } from 'modules/conversation-member/domain/enums/conversation-participant-type.enum';
 import { ConversationMemberStatus } from 'modules/conversation-member/domain/enums/conversation-member-status.enum';
+import { ConversationTypeormEntity } from 'modules/conversation/infrastructure/persistence/conversation.typeorm-entity';
 import {
   containsLikePattern,
   foldVietnameseSql,
@@ -18,6 +19,7 @@ import {
   MessageSearchPageQuery,
   MessageSearchReadModel,
 } from '../../application/ports/message-page-query.port';
+import { MessageViewerAccess } from '../../application/ports/message-viewer-access.read-model';
 import {
   CONTENT_MESSAGE_TYPES,
   ContentMessageType,
@@ -35,13 +37,51 @@ export class TypeOrmMessagePageQuery implements MessagePageQueryPort {
     private readonly members: Repository<ConversationMemberTypeormEntity>,
   ) {}
 
+  async findViewerAccess(
+    conversationId: Uuid,
+    actorUserId: Uuid,
+  ): Promise<MessageViewerAccess> {
+    const row = await this.messages.manager
+      .createQueryBuilder()
+      .select('viewer.status', 'status')
+      .addSelect('viewer.leftSequence', 'leftSequence')
+      .from(ConversationTypeormEntity, 'conversation')
+      .leftJoin(
+        ConversationMemberTypeormEntity,
+        'viewer',
+        `viewer.conversationId = conversation.id
+          AND viewer.participantType = :participantType
+          AND viewer.userId = :actorUserId
+          AND viewer.isDeleted = false`,
+        { participantType: ConversationParticipantType.USER, actorUserId },
+      )
+      .where('conversation.id = :conversationId', { conversationId })
+      .andWhere('conversation.isDeleted = false')
+      .getRawOne<{
+        status: ConversationMemberStatus | null;
+        leftSequence: string | null;
+      }>();
+
+    return {
+      conversationExists: row !== undefined,
+      memberStatus: row?.status ?? null,
+      leftSequence: row?.leftSequence ?? null,
+    };
+  }
+
+  /**
+   * Access is checked by the caller (findViewerAccess), which also caps
+   * maxSequence for read-only members, so no membership subquery here.
+   */
   async findPage(
     query: MessagePageQuery,
   ): Promise<CursorPaginatedResult<MessageReadModel>> {
-    const builder = this.visibleMessages(
-      query.conversationId,
-      query.actorUserId,
-    );
+    const builder = this.messages
+      .createQueryBuilder('message')
+      .where('message.conversationId = :conversationId', {
+        conversationId: query.conversationId,
+      })
+      .andWhere('message.isDeleted = false');
 
     if (query.maxSequence !== null) {
       builder.andWhere('message.sequence <= :maxSequence', {
@@ -61,15 +101,17 @@ export class TypeOrmMessagePageQuery implements MessagePageQueryPort {
     const senderMemberIds = [
       ...new Set(page.data.map((message) => message.senderMemberId)),
     ];
-    const senderMembers = senderMemberIds.length
-      ? await this.members.find({
-          where: { id: In(senderMemberIds), isDeleted: false },
-        })
-      : [];
+    const [senderMembers, replyToById] = await Promise.all([
+      senderMemberIds.length
+        ? this.members.find({
+            where: { id: In(senderMemberIds), isDeleted: false },
+          })
+        : Promise.resolve([]),
+      this.loadReplyReferences(page.data),
+    ]);
     const senderById = new Map(
       senderMembers.map((member) => [member.id, member]),
     );
-    const replyToById = await this.loadReplyReferences(page.data);
 
     return {
       pagination: page.pagination,
