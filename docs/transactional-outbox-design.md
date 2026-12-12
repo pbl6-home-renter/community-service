@@ -255,6 +255,9 @@ pbl6.events (durable topic exchange)
   Queue có `x-single-active-consumer`; channel `ordered-consumers` dùng prefetch 1.
   Điều này giữ thứ tự xử lý của một queue trong điều kiện bình thường, kể cả khi chạy
   nhiều instance, nhưng không tạo ra global ordering giữa các queue.
+- Consumer không cần thứ tự (ví dụ thông báo) khai báo `ordered: false`: queue vẫn giữ
+  `x-single-active-consumer` nhưng dùng default channel, xử lý song song tối đa
+  `RABBITMQ_PREFETCH` message. Handler phải an toàn khi chạy song song (inbox dedup).
 - Retry và DLQ đi qua default exchange (`''`), nên message retry chỉ quay về đúng queue
   đã lỗi, không gửi lại cho consumer khác.
 - Giới hạn: khi một message đang chờ ở `.retry`, các message sau trong queue vẫn được

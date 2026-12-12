@@ -24,7 +24,10 @@ export class RabbitMqConfigService {
         queue: consumer.queue,
         queueOptions: {
           durable: true,
-          channel: ORDERED_CHANNEL,
+          // Unordered consumers fall back to the default channel, whose
+          // prefetch is RABBITMQ_PREFETCH. Queue arguments stay unchanged so
+          // existing queues are not redeclared with different options.
+          ...(consumer.ordered !== false && { channel: ORDERED_CHANNEL }),
           arguments: {
             'x-dead-letter-exchange': '',
             'x-dead-letter-routing-key': `${consumer.queue}.retry`,

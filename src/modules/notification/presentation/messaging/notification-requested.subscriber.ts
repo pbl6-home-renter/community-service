@@ -43,6 +43,7 @@ export class NotificationRequestedSubscriber {
       name: NOTIFICATION_CONSUMER_NAME,
       queue: NOTIFICATION_CONSUMER_QUEUE,
       routingKeys: [NOTIFICATION_INTEGRATION_EVENTS.REQUESTED],
+      ordered: false,
     }),
   })
   async handle(event: IntegrationEvent): Promise<void> {
