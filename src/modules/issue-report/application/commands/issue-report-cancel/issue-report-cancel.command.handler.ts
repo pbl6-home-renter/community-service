@@ -29,16 +29,25 @@ export class IssueReportCancelCommandHandler implements ICommandHandler<IssueRep
     private readonly outbox: OutboxRepository,
   ) {}
 
-  execute(command: IssueReportCancelCommand): Promise<IssueReportEntity> {
+  /**
+   * The Tenancy context lookup is an HTTP call, so it runs before the
+   * transaction: holding the row lock and a pooled connection while waiting
+   * on another service stalled every cancel under load.
+   */
+  async execute(command: IssueReportCancelCommand): Promise<IssueReportEntity> {
+    const current = await this.reports.findById(command.issueId);
+    if (!current) throw new IssueReportNotFoundException();
+    const context = await this.contexts.byContract(current.contractId);
+
     return this.unitOfWork.run(async (transaction) => {
       const issue = await this.reports.findByIdForUpdate(
         command.issueId,
         transaction,
       );
       if (!issue) throw new IssueReportNotFoundException();
-      const context = await this.contexts.byContract(issue.contractId);
       if (
         !context ||
+        issue.contractId !== current.contractId ||
         context.roomId !== issue.roomId ||
         issue.creatorId !== command.actor.id ||
         !IssueAccessService.canView(command.actor, context)

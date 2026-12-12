@@ -1,11 +1,6 @@
 import { Inject } from '@nestjs/common';
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
-import { CONVERSATION_MEMBER_DI_TOKEN } from 'modules/conversation-member/conversation-member.di-token';
-import { ConversationMemberRepository } from 'modules/conversation-member/domain/repositories/conversation-member.repository';
-import { ConversationParticipantType } from 'modules/conversation-member/domain/enums/conversation-participant-type.enum';
-import { CONVERSATION_DI_TOKEN } from 'modules/conversation/conversation.di-token';
 import { ConversationForbiddenException } from 'modules/conversation/domain/exceptions/conversation-forbidden.exception';
-import { ConversationRepository } from 'modules/conversation/domain/repositories/conversation.repository';
 import { CursorPaginatedResult } from 'shared/application/pagination/cursor-paginated-result';
 import { MessageConversationNotFoundException } from '../../../domain/exceptions/message-conversation-not-found.exception';
 import { MESSAGE_DI_TOKEN } from '../../../message.di-token';
@@ -25,10 +20,6 @@ export class MessageSearchQueryHandler implements IQueryHandler<
   CursorPaginatedResult<MessageSearchReadModel>
 > {
   constructor(
-    @Inject(CONVERSATION_DI_TOKEN.REPOSITORY)
-    private readonly conversations: ConversationRepository,
-    @Inject(CONVERSATION_MEMBER_DI_TOKEN.REPOSITORY)
-    private readonly members: ConversationMemberRepository,
     @Inject(MESSAGE_DI_TOKEN.PAGE_QUERY)
     private readonly pageQuery: MessagePageQueryPort,
   ) {}
@@ -36,16 +27,13 @@ export class MessageSearchQueryHandler implements IQueryHandler<
   async execute(
     query: MessageSearchQuery,
   ): Promise<CursorPaginatedResult<MessageSearchReadModel>> {
-    const conversation = await this.conversations.findById(
+    const access = await this.pageQuery.findViewerAccess(
       query.conversationId,
+      query.actorUserId,
     );
-    if (!conversation) throw new MessageConversationNotFoundException();
-
-    const member = await this.members.findByParticipant(query.conversationId, {
-      participantType: ConversationParticipantType.USER,
-      userId: query.actorUserId,
-    });
-    if (!member) throw new ConversationForbiddenException();
+    if (!access.conversationExists)
+      throw new MessageConversationNotFoundException();
+    if (!access.memberStatus) throw new ConversationForbiddenException();
 
     return this.pageQuery.search({
       conversationId: query.conversationId,
