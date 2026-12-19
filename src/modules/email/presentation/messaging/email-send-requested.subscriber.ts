@@ -22,6 +22,7 @@ export class EmailSendRequestedSubscriber {
       name: EMAIL_CONSUMER_NAME,
       queue: EMAIL_CONSUMER_QUEUE,
       routingKeys: [EMAIL_INTEGRATION_EVENTS.SEND_REQUESTED],
+      ordered: false,
     }),
   })
   async handle(event: unknown): Promise<void> {

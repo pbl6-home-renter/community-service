@@ -26,6 +26,7 @@ export class MatchRequestSubscriber {
       name: MATCH_REQUEST_CONSUMER_NAME,
       queue: MATCH_REQUEST_CONSUMER_QUEUE,
       routingKeys: Object.values(MATCH_REQUEST_INTEGRATION_EVENTS),
+      ordered: false,
     }),
   })
   async handle(event: IntegrationEvent): Promise<void> {
