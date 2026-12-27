@@ -56,6 +56,8 @@ export class IssueReportListRequestDto {
       request.filter?.roomId,
       request.filter?.status,
       request.filter?.buildingId,
+      request.filter?.urgency,
+      request.filter?.category,
     );
   }
 }

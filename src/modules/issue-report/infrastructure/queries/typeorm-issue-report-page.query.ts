@@ -30,6 +30,8 @@ export class TypeOrmIssueReportPageQuery implements IssueReportPageQueryPort {
               ...(params.roomId ? { roomId: params.roomId } : {}),
               ...(params.buildingId ? { buildingId: params.buildingId } : {}),
               ...(params.status ? { status: params.status } : {}),
+              ...(params.urgency ? { urgency: params.urgency } : {}),
+              ...(params.category ? { category: params.category } : {}),
             },
             order: {
               createdAt: params.order === 'asc' ? 'ASC' : 'DESC',

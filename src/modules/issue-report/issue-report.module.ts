@@ -15,6 +15,8 @@ import { TypeOrmIssueReportPageQuery } from './infrastructure/queries/typeorm-is
 import { IdentityIssueMediaService } from './infrastructure/services/identity-issue-media.service';
 import { IssueContextClientModule } from './issue-context-client.module';
 import { ISSUE_REPORT_DI_TOKEN } from './issue-report.di-token';
+import { IssueReportCountsInternalController } from './presentation/http/controllers/issue-report-counts-internal.controller';
+import { IssueReporterContactService } from './infrastructure/services/issue-reporter-contact.service';
 import { IssueReportController } from './presentation/http/controllers/issue-report.controller';
 import { IssueReportOwnershipInternalController } from './presentation/http/controllers/issue-report-ownership-internal.controller';
 import { MyIssueReportController } from './presentation/http/controllers/my-issue-report.controller';
@@ -30,6 +32,7 @@ import { MyIssueReportController } from './presentation/http/controllers/my-issu
     IssueReportController,
     MyIssueReportController,
     IssueReportOwnershipInternalController,
+    IssueReportCountsInternalController,
   ],
   providers: [
     IssueReportCreateCommandHandler,
@@ -41,6 +44,7 @@ import { MyIssueReportController } from './presentation/http/controllers/my-issu
     TypeOrmIssueReportRepository,
     TypeOrmIssueReportPageQuery,
     IdentityIssueMediaService,
+    IssueReporterContactService,
     {
       provide: ISSUE_REPORT_DI_TOKEN.REPOSITORY,
       useExisting: TypeOrmIssueReportRepository,

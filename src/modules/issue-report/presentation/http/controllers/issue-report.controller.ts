@@ -31,6 +31,7 @@ import { IssueReportDetailResult } from '../../../application/queries/issue-repo
 import { IssueReportGetByIdQuery } from '../../../application/queries/issue-report-get-by-id/issue-report-get-by-id.query';
 import { IssueReportListItem } from '../../../application/queries/issue-report-list/issue-report-list.query.handler';
 import { IssueReportListQuery } from '../../../application/queries/issue-report-list/issue-report-list.query';
+import { IssueReporterContactService } from '../../../infrastructure/services/issue-reporter-contact.service';
 import { IssueReportEntity } from '../../../domain/entities/issue-report.entity';
 import { IssueReportCreateRequestDto } from '../requests/issue-report-create.request.dto';
 import { IssueReportListRequestDto } from '../requests/issue-report-list.request.dto';
@@ -47,6 +48,7 @@ export class IssueReportController {
   constructor(
     private readonly commands: CommandBus,
     private readonly queries: QueryBus,
+    private readonly reporters: IssueReporterContactService,
   ) {}
 
   @Get()
@@ -66,8 +68,17 @@ export class IssueReportController {
       IssueReportListQuery,
       PaginatedResult<IssueReportListItem>
     >(IssueReportListRequestDto.toQuery(request, actor));
+    const reporters = await this.reporters.find(
+      result.data.map(({ issue }) => issue.creatorId),
+    );
     return PaginatedResponseDto.create({
-      data: result.data.map(IssueReportListItemResponseDto.fromResult),
+      data: result.data.map((item) => {
+        const reporter = reporters.get(item.issue.creatorId);
+        return Object.assign(IssueReportListItemResponseDto.fromResult(item), {
+          reporterName: reporter?.name ?? null,
+          reporterPhone: reporter?.phone ?? null,
+        });
+      }),
       pagination: result.pagination,
     });
   }
@@ -115,7 +126,15 @@ export class IssueReportController {
       IssueReportGetByIdQuery,
       IssueReportDetailResult
     >(new IssueReportGetByIdQuery(actor, issueId));
-    return IssueReportDetailResponseDto.fromDetail(result);
+    const response = IssueReportDetailResponseDto.fromDetail(result);
+    if (actor.role === UserRole.LANDLORD) {
+      const reporter = (
+        await this.reporters.find([result.issue.creatorId])
+      ).get(result.issue.creatorId);
+      response.reporterName = reporter?.name ?? null;
+      response.reporterPhone = reporter?.phone ?? null;
+    }
+    return response;
   }
 
   @Patch(':issueId')

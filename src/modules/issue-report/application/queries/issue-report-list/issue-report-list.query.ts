@@ -1,6 +1,8 @@
 import { IQuery } from '@nestjs/cqrs';
 import { AuthenticatedUser } from 'shared/application/auth/authenticated-user';
 import { Uuid } from 'shared/domain/value-objects/uuid.vo';
+import { IssueUrgency } from '../../../domain/enums/issue-urgency.enum';
+import { IssueCategory } from '../../../domain/enums/issue-category.enum';
 import { IssueStatus } from '../../../domain/enums/issue-status.enum';
 
 export class IssueReportListQuery implements IQuery {
@@ -12,5 +14,7 @@ export class IssueReportListQuery implements IQuery {
     readonly roomId?: Uuid,
     readonly status?: IssueStatus,
     readonly buildingId?: Uuid,
+    readonly urgency?: IssueUrgency,
+    readonly category?: IssueCategory,
   ) {}
 }
