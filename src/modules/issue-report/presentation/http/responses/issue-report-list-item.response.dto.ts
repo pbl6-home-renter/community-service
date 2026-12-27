@@ -10,6 +10,10 @@ export class IssueReportListItemResponseDto {
   @ApiProperty({ format: 'uuid' }) roomId: Uuid;
   @ApiProperty({ format: 'uuid' }) buildingId: Uuid;
   @ApiProperty({ format: 'uuid' }) reporterId: Uuid;
+  @ApiProperty({ type: String, nullable: true }) reporterName: string | null =
+    null;
+  @ApiProperty({ type: String, nullable: true }) reporterPhone: string | null =
+    null;
   @ApiProperty() roomName: string;
   @ApiProperty() buildingName: string;
   @ApiProperty() title: string;

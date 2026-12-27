@@ -40,6 +40,8 @@ export class IssueReportListQueryHandler implements IQueryHandler<IssueReportLis
       roomId: query.roomId,
       status: query.status,
       buildingId: query.buildingId,
+      ...(query.urgency ? { urgency: query.urgency } : {}),
+      ...(query.category ? { category: query.category } : {}),
     });
     const contractIdsInPage = [
       ...new Set(result.data.map((issue) => issue.contractId)),
